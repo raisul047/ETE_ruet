@@ -1,0 +1,1371 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Teacher Dashboard - RUET ETE</title>
+    <link rel="stylesheet" href="/style.css" />
+    <style>
+      .teacher-welcome {
+        background: linear-gradient(135deg, #f59e0b 0%, #f97316 100%);
+        color: white;
+        padding: 2rem;
+        border-radius: 12px;
+        margin-bottom: 2rem;
+        box-shadow: var(--shadow-lg);
+      }
+
+      .teacher-welcome h2 {
+        color: white;
+        margin: 0 0 1rem 0;
+      }
+
+      .welcome-stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 1rem;
+      }
+
+      .stat-item {
+        background: rgba(255, 255, 255, 0.15);
+        padding: 1.5rem;
+        border-radius: 8px;
+        border-left: 3px solid white;
+      }
+
+      .stat-label {
+        font-size: 0.85rem;
+        opacity: 0.9;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 0.5rem;
+      }
+
+      .stat-value {
+        font-size: 2rem;
+        font-weight: 700;
+      }
+
+      .section-title {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin: 2rem 0 1.5rem 0;
+        font-size: 1.3rem;
+        color: #1e40af;
+        font-weight: 700;
+      }
+
+      .section-title::before {
+        content: "";
+        width: 4px;
+        height: 24px;
+        background: linear-gradient(135deg, #1e40af, #f59e0b);
+        border-radius: 2px;
+      }
+
+      .courses-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+      }
+
+      .course-card {
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: var(--shadow-md);
+        transition: all 0.3s ease;
+        border-left: 4px solid #f59e0b;
+      }
+
+      .course-card:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-lg);
+      }
+
+      .course-header {
+        background: linear-gradient(135deg, #f59e0b 0%, #f97316 100%);
+        color: white;
+        padding: 1.5rem;
+      }
+
+      .course-code {
+        font-size: 0.8rem;
+        opacity: 0.9;
+        margin-bottom: 0.5rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .course-name {
+        font-size: 1.2rem;
+        font-weight: 700;
+        margin: 0;
+      }
+
+      .course-body {
+        padding: 1.5rem;
+      }
+
+      .course-details {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .detail-item {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .detail-label {
+        font-size: 0.8rem;
+        color: #6b7280;
+        margin-bottom: 0.3rem;
+        font-weight: 600;
+        text-transform: uppercase;
+      }
+
+      .detail-value {
+        font-weight: 700;
+        color: #1e40af;
+        font-size: 1rem;
+      }
+
+      .course-actions {
+        display: flex;
+        gap: 0.75rem;
+      }
+
+      .course-actions button {
+        flex: 1;
+        padding: 0.75rem;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 0.9rem;
+        transition: all 0.3s ease;
+      }
+
+      .btn-view {
+        background: linear-gradient(135deg, #f59e0b 0%, #f97316 100%);
+        color: white;
+      }
+
+      .btn-view:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-md);
+      }
+
+      .materials-section {
+        background: white;
+        border-radius: 12px;
+        padding: 2rem;
+        box-shadow: var(--shadow-md);
+        margin-bottom: 2rem;
+      }
+
+      .upload-area {
+        background: linear-gradient(135deg, #f8f9ff 0%, #f0f4ff 100%);
+        border: 2px dashed #3b82f6;
+        border-radius: 10px;
+        padding: 2rem;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin-bottom: 1.5rem;
+      }
+
+      .upload-area:hover {
+        background: linear-gradient(135deg, #f0f4ff 0%, #e0e7ff 100%);
+        border-color: #1e40af;
+      }
+
+      .upload-icon {
+        font-size: 2rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .materials-list {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .material-item {
+        background: linear-gradient(135deg, #f8f9ff 0%, #f0f4ff 100%);
+        padding: 1.5rem;
+        border-radius: 10px;
+        border-left: 4px solid #3b82f6;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: all 0.3s ease;
+      }
+
+      .material-item:hover {
+        box-shadow: var(--shadow-md);
+        transform: translateX(4px);
+      }
+
+      .material-info h4 {
+        margin: 0 0 0.5rem 0;
+        color: #1e40af;
+      }
+
+      .material-meta {
+        font-size: 0.85rem;
+        color: #6b7280;
+      }
+
+      .material-actions {
+        display: flex;
+        gap: 0.5rem;
+      }
+
+      .material-actions button {
+        padding: 0.5rem 1rem;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 0.85rem;
+        font-weight: 600;
+        transition: all 0.3s ease;
+      }
+
+      .btn-delete {
+        background: #fee2e2;
+        color: #be123c;
+      }
+
+      .btn-delete:hover {
+        background: #fecaca;
+      }
+
+      .empty-state {
+        text-align: center;
+        padding: 2rem;
+        color: #6b7280;
+      }
+
+      .empty-icon {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+      }
+
+      @media (max-width: 768px) {
+        .welcome-stats {
+          grid-template-columns: 1fr;
+        }
+
+        .courses-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .course-details {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+
+    <style>
+      /* Routine Grid Styles */
+      .routine-grid-section {
+        margin-bottom: 2rem;
+        padding: 2rem;
+      }
+
+      .routine-grid-container {
+        overflow-x: auto;
+        background: white;
+        border-radius: 12px;
+        box-shadow: var(--shadow-md);
+        padding: 1.5rem;
+      }
+
+      .routine-grid {
+        border-collapse: collapse;
+        width: 100%;
+        min-width: 1200px;
+      }
+
+      .routine-grid th,
+      .routine-grid td {
+        border: 1px solid #e5e7eb;
+        padding: 12px 8px;
+        text-align: center;
+        font-size: 0.85rem;
+      }
+
+      .routine-grid th {
+        background: linear-gradient(135deg, #f59e0b 0%, #f97316 100%);
+        color: white;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        padding: 15px 8px;
+      }
+
+      .routine-grid tr:nth-child(even) {
+        background: #f9fafb;
+      }
+
+      .routine-grid tr:hover {
+        background: #f3f4f6;
+      }
+
+      .routine-grid .series-label {
+        background: linear-gradient(135deg, #1e40af 0%, #2563eb 100%);
+        color: white;
+        font-weight: 600;
+        writing-mode: vertical-rl;
+        transform: rotate(180deg);
+        padding: 20px 8px;
+      }
+
+      .routine-grid .day-label {
+        background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+        color: white;
+        font-weight: 600;
+        text-transform: capitalize;
+      }
+
+      .routine-grid .class-cell {
+        background: white;
+        font-size: 0.8rem;
+        line-height: 1.4;
+        padding: 8px 6px;
+      }
+
+      .routine-grid .class-cell .class-code {
+        font-weight: 700;
+        color: #f59e0b;
+      }
+
+      .routine-grid .class-cell .class-name {
+        color: #4b5563;
+        font-size: 0.75rem;
+        display: block;
+        margin: 2px 0;
+      }
+
+      .routine-grid .class-cell .class-teacher {
+        color: #7c3aed;
+        font-size: 0.7rem;
+        font-style: italic;
+      }
+
+      .routine-grid .break-cell {
+        background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+        font-weight: 600;
+        color: #92400e;
+        text-transform: uppercase;
+        font-size: 0.75rem;
+      }
+
+      .routine-grid .empty-cell {
+        background: #f5f5f5;
+        color: #9ca3af;
+      }
+
+      .period-legend {
+        margin-top: 1.5rem;
+        padding: 1rem;
+        background: #fff7ed;
+        border-left: 4px solid #f59e0b;
+        border-radius: 8px;
+        font-size: 0.85rem;
+      }
+
+      .period-legend-title {
+        font-weight: 700;
+        color: #b45309;
+        margin-bottom: 0.5rem;
+      }
+
+      .period-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 1rem;
+      }
+
+      .period-item {
+        color: #475569;
+      }
+
+      .period-item strong {
+        color: #b45309;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="header-content">
+        <div class="logo-section">
+          <div class="logo-img">RUET</div>
+          <div class="header-text">
+            <h1>Teacher Dashboard</h1>
+            <p>Electronics and Telecommunication Engineering</p>
+          </div>
+        </div>
+        <div class="user-info">
+          <div class="user-role" id="teacherEmail">Teacher</div>
+          <div
+            class="profile-avatar-container"
+            onclick="openProfileDetailsModal()"
+          >
+            <div class="profile-avatar" id="avatarDisplay">
+              <div class="profile-avatar-placeholder">👨‍🏫</div>
+            </div>
+            <div class="profile-name">
+              <div class="profile-name-text" id="avatarName">Teacher</div>
+              <div class="profile-name-role">View Profile</div>
+            </div>
+          </div>
+          <button class="logout-btn" onclick="logout()">Logout</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="container">
+      <!-- Welcome Section -->
+      <div class="teacher-welcome">
+        <h2>Welcome Back, Teacher!</h2>
+        <div class="welcome-stats">
+          <div class="stat-item">
+            <div class="stat-label">Assigned Courses</div>
+            <div class="stat-value" id="courseCount">0</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-label">Students</div>
+            <div class="stat-value" id="studentCount">0</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-label">Materials</div>
+            <div class="stat-value" id="materialCount">0</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Assigned Courses Section -->
+      <div class="section-title">📚 Your Assigned Courses</div>
+      <div id="coursesList" class="courses-grid"></div>
+
+      <!-- Course Materials Section -->
+      <div class="materials-section">
+        <div class="section-title">📄 Course Materials</div>
+
+        <div class="upload-area" id="uploadArea">
+          <div class="upload-icon">📤</div>
+          <p style="margin: 0.5rem 0 0 0">
+            Drag and drop files here or click to upload
+          </p>
+          <small style="color: #6b7280">Supported: PDF, DOC, PPT, images</small>
+          <input type="file" id="fileInput" style="display: none" multiple />
+        </div>
+
+        <div id="materialsList" class="materials-list"></div>
+        <div id="emptyMaterials" class="empty-state" style="display: none">
+          <div class="empty-icon">📁</div>
+          <p>No course materials uploaded yet</p>
+        </div>
+      </div>
+
+      <!-- Class Routine Section -->
+      <div class="routine-grid-section">
+        <div class="section-title">📅 Weekly Class Routine - All Series</div>
+        <div
+          id="routineLoading"
+          style="text-align: center; padding: 2rem; color: #666"
+        >
+          Loading routine data...
+        </div>
+        <div
+          id="routineError"
+          style="display: none"
+          class="error-message"
+        ></div>
+        <div id="routineContainer" style="display: none">
+          <div class="routine-grid-container">
+            <table class="routine-grid" id="routineGridTable"></table>
+          </div>
+          <div class="period-legend">
+            <div class="period-legend-title">📚 Period Schedule:</div>
+            <div class="period-list">
+              <div class="period-item"><strong>1st:</strong> 8:00 - 8:50</div>
+              <div class="period-item"><strong>2nd:</strong> 8:50 - 9:40</div>
+              <div class="period-item"><strong>3rd:</strong> 9:40 - 10:30</div>
+              <div class="period-item">
+                <strong>Break:</strong> 10:30 - 10:50
+              </div>
+              <div class="period-item"><strong>4th:</strong> 10:50 - 11:40</div>
+              <div class="period-item"><strong>5th:</strong> 11:40 - 12:30</div>
+              <div class="period-item"><strong>6th:</strong> 12:30 - 1:20</div>
+              <div class="period-item"><strong>P&LB:</strong> 1:20 - 2:50</div>
+              <div class="period-item"><strong>7th:</strong> 2:50 - 3:20</div>
+              <div class="period-item"><strong>8th:</strong> 3:20 - 4:10</div>
+              <div class="period-item"><strong>9th:</strong> 4:10 - 5:00</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Notice Posting Section -->
+      <div class="materials-section">
+        <div class="section-title">📢 Share Notice</div>
+        <form
+          id="teacherNoticeForm"
+          style="display: flex; flex-direction: column; gap: 1rem"
+        >
+          <div>
+            <label
+              for="teacherNoticeTitle"
+              style="
+                display: block;
+                margin-bottom: 0.5rem;
+                color: #1e40af;
+                font-weight: 600;
+              "
+            >
+              Notice Title
+            </label>
+            <input
+              type="text"
+              id="teacherNoticeTitle"
+              placeholder="Notice Title"
+              required
+              style="
+                width: 100%;
+                padding: 12px;
+                border: 2px solid #e6e9ee;
+                border-radius: 8px;
+                font-family: inherit;
+                font-size: 0.95rem;
+              "
+            />
+          </div>
+
+          <div>
+            <label
+              for="teacherNoticeDescription"
+              style="
+                display: block;
+                margin-bottom: 0.5rem;
+                color: #1e40af;
+                font-weight: 600;
+              "
+            >
+              Notice Description
+            </label>
+            <textarea
+              id="teacherNoticeDescription"
+              placeholder="Notice Description"
+              required
+              style="
+                width: 100%;
+                padding: 12px;
+                border: 2px solid #e6e9ee;
+                border-radius: 8px;
+                font-family: inherit;
+                font-size: 0.95rem;
+                min-height: 100px;
+                resize: vertical;
+              "
+            ></textarea>
+          </div>
+
+          <div>
+            <label
+              for="teacherCourseSearch"
+              style="
+                display: block;
+                margin-bottom: 0.5rem;
+                color: #1e40af;
+                font-weight: 600;
+              "
+            >
+              Select Course (Required)
+            </label>
+            <div style="position: relative">
+              <input
+                type="text"
+                id="teacherCourseSearch"
+                placeholder="Search and select a course..."
+                required
+                style="
+                  width: 100%;
+                  padding: 12px;
+                  border: 2px solid #e6e9ee;
+                  border-radius: 8px;
+                  font-family: inherit;
+                  font-size: 0.95rem;
+                "
+              />
+              <div
+                id="teacherCourseSuggestions"
+                style="
+                  position: absolute;
+                  top: 100%;
+                  left: 0;
+                  right: 0;
+                  background: white;
+                  border: 2px solid #e6e9ee;
+                  border-top: none;
+                  border-radius: 0 0 8px 8px;
+                  max-height: 200px;
+                  overflow-y: auto;
+                  display: none;
+                  z-index: 10;
+                "
+              ></div>
+            </div>
+            <input type="hidden" id="teacherNoticeCourse" required />
+          </div>
+
+          <div>
+            <label
+              for="teacherNoticeFile"
+              style="
+                display: block;
+                margin-bottom: 0.5rem;
+                color: #1e40af;
+                font-weight: 600;
+              "
+            >
+              Attach File (Optional)
+            </label>
+            <input
+              type="file"
+              id="teacherNoticeFile"
+              accept=".jpg,.jpeg,.png,.pdf,.zip,.doc,.docx,.pptx,.txt"
+              style="
+                width: 100%;
+                padding: 12px;
+                border: 2px solid #e6e9ee;
+                border-radius: 8px;
+                font-family: inherit;
+                font-size: 0.95rem;
+              "
+            />
+            <small style="color: #666; margin-top: 5px; display: block">
+              Supported: Image, PDF, Word, PowerPoint, ZIP (Max 10MB)
+            </small>
+          </div>
+
+          <button
+            type="submit"
+            style="
+              background: linear-gradient(135deg, #f59e0b 0%, #f97316 100%);
+              color: white;
+              padding: 12px;
+              border: none;
+              border-radius: 8px;
+              cursor: pointer;
+              font-weight: 600;
+              font-size: 0.95rem;
+            "
+          >
+            Post Notice
+          </button>
+        </form>
+        <div id="teacherNoticeMessage" style="margin-top: 1rem"></div>
+      </div>
+    </div>
+
+    <!-- Profile Modal -->
+    <div
+      id="profileModal"
+      class="modal"
+      style="
+        display: none;
+        position: fixed;
+        z-index: 2000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5);
+        align-items: center;
+        justify-content: center;
+      "
+    >
+      <div
+        class="modal-content"
+        style="
+          background: white;
+          padding: 2.5rem;
+          border-radius: 15px;
+          width: 90%;
+          max-width: 600px;
+          box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+          animation: slideUp 0.3s ease-out;
+          max-height: 90vh;
+          overflow-y: auto;
+        "
+      >
+        <div
+          class="modal-header"
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid #f0f4ff;
+            padding-bottom: 1rem;
+          "
+        >
+          <h2 style="margin: 0; font-size: 1.5rem; color: #1e40af">
+            Edit Profile
+          </h2>
+          <button
+            class="close-btn"
+            onclick="closeProfileModal()"
+            style="
+              background: none;
+              border: none;
+              font-size: 1.5rem;
+              cursor: pointer;
+              color: #999;
+              transition: color 0.2s;
+            "
+          >
+            ×
+          </button>
+        </div>
+        <div
+          id="profileMessage"
+          class="modal-message"
+          style="
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            display: none;
+          "
+        ></div>
+        <form
+          id="teacherProfileForm"
+          class="modal-form"
+          style="display: flex; flex-direction: column; gap: 1rem"
+        >
+          <div class="form-group" style="display: flex; flex-direction: column">
+            <label
+              style="
+                font-size: 0.85rem;
+                font-weight: 600;
+                margin-bottom: 0.3rem;
+                color: #1e40af;
+              "
+              >Bio</label
+            >
+            <textarea
+              id="profileBio"
+              placeholder="Tell us about yourself..."
+              style="
+                padding: 10px 12px;
+                border: 2px solid #e6e9ee;
+                border-radius: 8px;
+                font-family: inherit;
+                font-size: 0.9rem;
+                min-height: 80px;
+                resize: vertical;
+              "
+            ></textarea>
+          </div>
+          <div class="form-group" style="display: flex; flex-direction: column">
+            <label
+              style="
+                font-size: 0.85rem;
+                font-weight: 600;
+                margin-bottom: 0.3rem;
+                color: #1e40af;
+              "
+              >Fields of Interest</label
+            >
+            <input
+              type="text"
+              id="profileFieldsOfInterest"
+              placeholder="e.g., Signal Processing, Wireless Communication"
+              style="
+                padding: 10px 12px;
+                border: 2px solid #e6e9ee;
+                border-radius: 8px;
+                font-family: inherit;
+                font-size: 0.9rem;
+              "
+            />
+          </div>
+          <div class="form-group" style="display: flex; flex-direction: column">
+            <label
+              style="
+                font-size: 0.85rem;
+                font-weight: 600;
+                margin-bottom: 0.3rem;
+                color: #1e40af;
+              "
+              >Research Fields</label
+            >
+            <input
+              type="text"
+              id="profileResearchFields"
+              placeholder="e.g., Signal Processing, Communication Systems"
+              style="
+                padding: 10px 12px;
+                border: 2px solid #e6e9ee;
+                border-radius: 8px;
+                font-family: inherit;
+                font-size: 0.9rem;
+              "
+            />
+          </div>
+          <div class="form-group" style="display: flex; flex-direction: column">
+            <label
+              style="
+                font-size: 0.85rem;
+                font-weight: 600;
+                margin-bottom: 0.3rem;
+                color: #1e40af;
+              "
+              >Scholar Profiles</label
+            >
+            <input
+              type="text"
+              id="profileScholarProfiles"
+              placeholder="e.g., Google Scholar URL, ResearchGate"
+              style="
+                padding: 10px 12px;
+                border: 2px solid #e6e9ee;
+                border-radius: 8px;
+                font-family: inherit;
+                font-size: 0.9rem;
+              "
+            />
+          </div>
+          <div class="form-group" style="display: flex; flex-direction: column">
+            <label
+              style="
+                font-size: 0.85rem;
+                font-weight: 600;
+                margin-bottom: 0.3rem;
+                color: #1e40af;
+              "
+              >Publications</label
+            >
+            <textarea
+              id="profilePublications"
+              placeholder="List your publications..."
+              style="
+                padding: 10px 12px;
+                border: 2px solid #e6e9ee;
+                border-radius: 8px;
+                font-family: inherit;
+                font-size: 0.9rem;
+                min-height: 80px;
+                resize: vertical;
+              "
+            ></textarea>
+          </div>
+          <div class="form-group" style="display: flex; flex-direction: column">
+            <label
+              style="
+                font-size: 0.85rem;
+                font-weight: 600;
+                margin-bottom: 0.3rem;
+                color: #1e40af;
+              "
+              >Profile Picture</label
+            >
+            <input
+              type="file"
+              id="profilePicture"
+              accept="image/*"
+              style="
+                padding: 10px 12px;
+                border: 2px solid #e6e9ee;
+                border-radius: 8px;
+                font-family: inherit;
+                font-size: 0.9rem;
+              "
+            />
+          </div>
+          <div
+            class="modal-form-actions"
+            style="display: flex; gap: 1rem; margin-top: 1.5rem"
+          >
+            <button
+              type="button"
+              class="cancel-btn"
+              onclick="closeProfileModal()"
+              style="
+                flex: 1;
+                padding: 12px;
+                border: 2px solid #e6e9ee;
+                background: #f0f4ff;
+                color: #1e40af;
+                border-radius: 8px;
+                font-weight: 600;
+                cursor: pointer;
+                transition: all 0.3s ease;
+              "
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              class="submit-btn"
+              style="
+                flex: 1;
+                padding: 12px;
+                background: linear-gradient(135deg, #f59e0b 0%, #f97316 100%);
+                color: white;
+                border: none;
+                border-radius: 8px;
+                font-weight: 600;
+                cursor: pointer;
+                transition: all 0.3s ease;
+              "
+            >
+              Save Profile
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Profile Details Modal -->
+    <div id="profileDetailsModal" class="profile-details-modal">
+      <div class="profile-details-content">
+        <button class="profile-close-icon" onclick="closeProfileDetailsModal()">
+          ×
+        </button>
+        <div class="profile-header-banner">
+          <div class="profile-avatar-large" id="detailsAvatarDisplay">
+            <div class="profile-avatar-large-placeholder">👨‍🏫</div>
+          </div>
+          <h2 class="profile-header-title" id="detailsName">Teacher Name</h2>
+          <p class="profile-header-subtitle" id="detailsEmail">
+            teacher@ruet.edu.bd
+          </p>
+        </div>
+
+        <div class="profile-body">
+          <!-- Bio Section -->
+          <div class="profile-section" id="bioSection" style="display: none">
+            <div class="profile-section-title">🎯 About</div>
+            <div class="profile-bio-section" id="bioBio">
+              <p>Not provided</p>
+            </div>
+          </div>
+
+          <!-- Fields of Interest -->
+          <div class="profile-section" id="fieldsSection" style="display: none">
+            <div class="profile-section-title">💡 Fields of Interest</div>
+            <div class="profile-grid" id="fieldsGrid"></div>
+          </div>
+
+          <!-- Research Fields -->
+          <div
+            class="profile-section"
+            id="researchSection"
+            style="display: none"
+          >
+            <div class="profile-section-title">🔬 Research Fields</div>
+            <div class="profile-grid" id="researchGrid"></div>
+          </div>
+
+          <!-- Scholar Profiles -->
+          <div
+            class="profile-section"
+            id="scholarSection"
+            style="display: none"
+          >
+            <div class="profile-section-title">🎓 Scholar Profiles</div>
+            <div class="profile-grid" id="scholarGrid"></div>
+          </div>
+
+          <!-- Publications -->
+          <div
+            class="profile-section"
+            id="publicationsSection"
+            style="display: none"
+          >
+            <div class="profile-section-title">📖 Publications</div>
+            <div class="profile-bio-section" id="publicationsList">
+              <p>Not provided</p>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="profile-actions">
+            <button
+              class="profile-action-btn profile-edit-btn"
+              onclick="openProfileModal()"
+            >
+              ✏️ Edit Profile
+            </button>
+            <button
+              class="profile-action-btn profile-close-btn"
+              onclick="closeProfileDetailsModal()"
+            >
+              Close
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="/routineDisplay.js"></script>
+    <script src="/teacherDashboard.js"></script>
+    <script>
+      function logout() {
+        localStorage.removeItem("token");
+        window.location.href = "/";
+      }
+
+      // Load and display teacher profile avatar on page load
+      async function loadTeacherProfileAvatar() {
+        try {
+          const token = localStorage.getItem("token");
+          const response = await fetch("/auth/teacher-profile", {
+            headers: { Authorization: `Bearer ${token}` },
+          });
+          const data = await response.json();
+          if (data) {
+            // Update avatar name
+            const nameEl = document.getElementById("avatarName");
+            if (nameEl) {
+              nameEl.textContent = data.teacherName || "Teacher";
+            }
+
+            // Update avatar display
+            const avatarDisplay = document.getElementById("avatarDisplay");
+            if (avatarDisplay && data.profilePicture) {
+              avatarDisplay.innerHTML = `<img src="/uploads/${data.profilePicture}" alt="Profile Picture" />`;
+            }
+          }
+        } catch (error) {
+          console.error("Error loading profile avatar:", error);
+        }
+      }
+
+      function openProfileModal() {
+        const modal = document.getElementById("profileModal");
+        if (modal) modal.style.display = "flex";
+        loadTeacherProfileForEdit();
+      }
+
+      function closeProfileModal() {
+        const modal = document.getElementById("profileModal");
+        if (modal) {
+          modal.style.display = "none";
+        }
+        const msg = document.getElementById("profileMessage");
+        if (msg) {
+          msg.textContent = "";
+          msg.style.display = "none";
+          msg.className = "modal-message";
+        }
+        document.getElementById("teacherProfileForm").reset();
+      }
+
+      // Open profile details modal
+      function openProfileDetailsModal() {
+        loadProfileDetails();
+        const modal = document.getElementById("profileDetailsModal");
+        if (modal) modal.classList.add("show");
+      }
+
+      function closeProfileDetailsModal() {
+        const modal = document.getElementById("profileDetailsModal");
+        if (modal) modal.classList.remove("show");
+      }
+
+      // Load profile details
+      async function loadProfileDetails() {
+        try {
+          const token = localStorage.getItem("token");
+          const response = await fetch("/auth/teacher-profile", {
+            headers: { Authorization: `Bearer ${token}` },
+          });
+          const data = await response.json();
+          if (data) {
+            // Update avatar and name
+            document.getElementById("detailsName").textContent =
+              data.teacherName || "Teacher";
+            document.getElementById("detailsEmail").textContent =
+              data.email || "teacher@ruet.edu.bd";
+
+            const detailsAvatarDisplay = document.getElementById(
+              "detailsAvatarDisplay"
+            );
+            if (data.profilePicture) {
+              detailsAvatarDisplay.innerHTML = `<img src="/uploads/${data.profilePicture}" alt="Profile Picture" />`;
+            }
+
+            // Bio
+            if (data.bio) {
+              document.getElementById("bioSection").style.display = "block";
+              document.getElementById(
+                "bioBio"
+              ).innerHTML = `<p>${data.bio}</p>`;
+            } else {
+              document.getElementById("bioSection").style.display = "none";
+            }
+
+            // Fields of Interest
+            if (data.fieldsOfInterest && Array.isArray(data.fieldsOfInterest) && data.fieldsOfInterest.length > 0) {
+              document.getElementById("fieldsSection").style.display = "block";
+              const fields = data.fieldsOfInterest.filter((f) => f);
+              document.getElementById("fieldsGrid").innerHTML = fields
+                .map(
+                  (f) =>
+                    `<div class="profile-item"><div class="profile-item-label">Field</div><div class="profile-item-value">${f}</div></div>`
+                )
+                .join("");
+            } else if (data.fieldsOfInterest && typeof data.fieldsOfInterest === "string" && data.fieldsOfInterest.trim()) {
+              document.getElementById("fieldsSection").style.display = "block";
+              const fields = data.fieldsOfInterest.split(",").map((f) => f.trim()).filter((f) => f);
+              document.getElementById("fieldsGrid").innerHTML = fields
+                .map(
+                  (f) =>
+                    `<div class="profile-item"><div class="profile-item-label">Field</div><div class="profile-item-value">${f}</div></div>`
+                )
+                .join("");
+            } else {
+              document.getElementById("fieldsSection").style.display = "none";
+            }
+
+            // Research Fields
+            if (data.researchFields && Array.isArray(data.researchFields) && data.researchFields.length > 0) {
+              document.getElementById("researchSection").style.display = "block";
+              const fields = data.researchFields.filter((f) => f);
+              document.getElementById("researchGrid").innerHTML = fields
+                .map(
+                  (f) =>
+                    `<div class="profile-item"><div class="profile-item-label">Research</div><div class="profile-item-value">${f}</div></div>`
+                )
+                .join("");
+            } else if (data.researchFields && typeof data.researchFields === "string" && data.researchFields.trim()) {
+              document.getElementById("researchSection").style.display = "block";
+              const fields = data.researchFields.split(",").map((f) => f.trim()).filter((f) => f);
+              document.getElementById("researchGrid").innerHTML = fields
+                .map(
+                  (f) =>
+                    `<div class="profile-item"><div class="profile-item-label">Research</div><div class="profile-item-value">${f}</div></div>`
+                )
+                .join("");
+            } else {
+              document.getElementById("researchSection").style.display = "none";
+            }
+
+            // Scholar Profiles
+            if (data.scholarProfiles && typeof data.scholarProfiles === "object" && Object.keys(data.scholarProfiles).length > 0) {
+              document.getElementById("scholarSection").style.display = "block";
+              const profiles = [];
+              if (data.scholarProfiles.googleScholar) profiles.push(`Google Scholar: ${data.scholarProfiles.googleScholar}`);
+              if (data.scholarProfiles.researchGate) profiles.push(`ResearchGate: ${data.scholarProfiles.researchGate}`);
+              if (data.scholarProfiles.linkedin) profiles.push(`LinkedIn: ${data.scholarProfiles.linkedin}`);
+              if (data.scholarProfiles.orcid) profiles.push(`ORCID: ${data.scholarProfiles.orcid}`);
+              
+              if (profiles.length > 0) {
+                document.getElementById("scholarGrid").innerHTML = 
+                  `<div class="profile-item"><div class="profile-item-label">Scholar Profiles</div><div class="profile-item-value">${profiles.join("<br>")}</div></div>`;
+              } else {
+                document.getElementById("scholarSection").style.display = "none";
+              }
+            } else if (data.scholarProfiles && typeof data.scholarProfiles === "string" && data.scholarProfiles.trim()) {
+              document.getElementById("scholarSection").style.display = "block";
+              document.getElementById("scholarGrid").innerHTML = 
+                `<div class="profile-item"><div class="profile-item-label">Scholar Profiles</div><div class="profile-item-value">${data.scholarProfiles}</div></div>`;
+            } else {
+              document.getElementById("scholarSection").style.display = "none";
+            }
+
+            // Publications
+            if (data.publications && Array.isArray(data.publications) && data.publications.length > 0) {
+              document.getElementById("publicationsSection").style.display = "block";
+              const pubHtml = data.publications.map((pub) => {
+                const title = pub.title || "Untitled";
+                const authors = pub.authors ? pub.authors.join(", ") : "Unknown";
+                const journal = pub.journal || "Unknown Journal";
+                const year = pub.year || "";
+                return `${title} - ${authors} (${journal}, ${year})`;
+              }).join("<br>");
+              document.getElementById("publicationsList").innerHTML = `<p>${pubHtml}</p>`;
+            } else if (data.publications && typeof data.publications === "string" && data.publications.trim()) {
+              document.getElementById("publicationsSection").style.display = "block";
+              document.getElementById("publicationsList").innerHTML = `<p>${data.publications}</p>`;
+            } else {
+              document.getElementById("publicationsSection").style.display = "none";
+            }
+          }
+        } catch (error) {
+          console.error("Error loading profile details:", error);
+        }
+      }
+
+      // Close modal when clicking outside
+      document.addEventListener("click", (e) => {
+        const modal = document.getElementById("profileModal");
+        if (e.target === modal) {
+          closeProfileModal();
+        }
+        const detailsModal = document.getElementById("profileDetailsModal");
+        if (e.target === detailsModal) {
+          closeProfileDetailsModal();
+        }
+      });
+
+      // Load teacher profile data for editing
+      async function loadTeacherProfileForEdit() {
+        try {
+          const token = localStorage.getItem("token");
+          const response = await fetch("/auth/teacher-profile", {
+            headers: { Authorization: `Bearer ${token}` },
+          });
+          const data = await response.json();
+          if (data) {
+            document.getElementById("profileBio").value = data.bio || "";
+            
+            // Handle fields of interest - convert array to comma-separated string
+            let fieldsValue = "";
+            if (Array.isArray(data.fieldsOfInterest)) {
+              fieldsValue = data.fieldsOfInterest.filter(f => f).join(", ");
+            } else if (typeof data.fieldsOfInterest === "string") {
+              fieldsValue = data.fieldsOfInterest;
+            }
+            document.getElementById("profileFieldsOfInterest").value = fieldsValue;
+            
+            // Handle research fields - convert array to comma-separated string
+            let researchValue = "";
+            if (Array.isArray(data.researchFields)) {
+              researchValue = data.researchFields.filter(f => f).join(", ");
+            } else if (typeof data.researchFields === "string") {
+              researchValue = data.researchFields;
+            }
+            document.getElementById("profileResearchFields").value = researchValue;
+            
+            // Handle scholar profiles - convert object to formatted string
+            let scholarValue = "";
+            if (typeof data.scholarProfiles === "object" && data.scholarProfiles) {
+              const profiles = [];
+              if (data.scholarProfiles.googleScholar) profiles.push(`Google Scholar: ${data.scholarProfiles.googleScholar}`);
+              if (data.scholarProfiles.researchGate) profiles.push(`ResearchGate: ${data.scholarProfiles.researchGate}`);
+              if (data.scholarProfiles.linkedin) profiles.push(`LinkedIn: ${data.scholarProfiles.linkedin}`);
+              if (data.scholarProfiles.orcid) profiles.push(`ORCID: ${data.scholarProfiles.orcid}`);
+              scholarValue = profiles.join(", ");
+            } else if (typeof data.scholarProfiles === "string") {
+              scholarValue = data.scholarProfiles;
+            }
+            document.getElementById("profileScholarProfiles").value = scholarValue;
+            
+            // Handle publications - convert array to formatted string
+            let pubValue = "";
+            if (Array.isArray(data.publications)) {
+              const pubTexts = data.publications.map(pub => {
+                const title = pub.title || "Untitled";
+                const authors = pub.authors ? pub.authors.join(", ") : "";
+                const journal = pub.journal || "";
+                const year = pub.year || "";
+                return `${title}${authors ? " - " + authors : ""}${journal ? " (" + journal + ")" : ""}${year ? " " + year : ""}`;
+              });
+              pubValue = pubTexts.join(", ");
+            } else if (typeof data.publications === "string") {
+              pubValue = data.publications;
+            }
+            document.getElementById("profilePublications").value = pubValue;
+          }
+        } catch (error) {
+          console.error("Error loading profile:", error);
+        }
+      }
+
+      // Handle profile form submission
+      document
+        .getElementById("teacherProfileForm")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const msg = document.getElementById("profileMessage");
+          msg.style.display = "block";
+          msg.className = "modal-message";
+          msg.textContent = "Saving profile...";
+
+          try {
+            const formData = new FormData();
+            formData.append("bio", document.getElementById("profileBio").value);
+            formData.append(
+              "fieldsOfInterest",
+              document.getElementById("profileFieldsOfInterest").value
+            );
+            formData.append(
+              "researchFields",
+              document.getElementById("profileResearchFields").value
+            );
+            formData.append(
+              "scholarProfiles",
+              document.getElementById("profileScholarProfiles").value
+            );
+            formData.append(
+              "publications",
+              document.getElementById("profilePublications").value
+            );
+
+            const fileInput = document.getElementById("profilePicture");
+            if (fileInput.files.length > 0) {
+              formData.append("profilePicture", fileInput.files[0]);
+            }
+
+            const token = localStorage.getItem("token");
+            const response = await fetch("/auth/updateTeacherProfile", {
+              method: "POST",
+              headers: { Authorization: `Bearer ${token}` },
+              body: formData,
+            });
+
+            const data = await response.json();
+            if (response.ok) {
+              msg.className = "modal-message";
+              msg.textContent = "✅ Profile updated successfully!";
+              msg.style.background =
+                "linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%)";
+              msg.style.color = "#15803d";
+              msg.style.borderLeft = "4px solid #0a8a45";
+              // Reload avatar
+              loadTeacherProfileAvatar();
+              setTimeout(() => {
+                closeProfileModal();
+              }, 2000);
+            } else {
+              msg.className = "modal-message";
+              msg.textContent = `❌ ${
+                data.error || "Failed to update profile"
+              }`;
+              msg.style.background =
+                "linear-gradient(135deg, #fee2e2 0%, #fecaca 100%)";
+              msg.style.color = "#be123c";
+              msg.style.borderLeft = "4px solid #e02424";
+            }
+          } catch (error) {
+            msg.className = "modal-message";
+            msg.textContent = `❌ Error: ${error.message}`;
+            msg.style.background =
+              "linear-gradient(135deg, #fee2e2 0%, #fecaca 100%)";
+            msg.style.color = "#be123c";
+            msg.style.borderLeft = "4px solid #e02424";
+          }
+        });
+
+      document.addEventListener("DOMContentLoaded", () => {
+        const token = localStorage.getItem("token");
+        if (!token) {
+          window.location.href = "/";
+        }
+        loadRoutineGrid();
+        loadTeacherProfileAvatar();
+      });
+    </script>
+  </body>
+</html>

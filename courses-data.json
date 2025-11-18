@@ -1,0 +1,569 @@
+[
+  {
+    "courseCode": "ETE 1110",
+    "courseName": "Engineering Graphics and Design",
+    "semester": "1st Year Odd",
+    "credits": 3,
+    "department": "ETE"
+  },
+  {
+    "courseCode": "ETE 1111",
+    "courseName": "Electrical Circuit Theory",
+    "semester": "1st Year Odd",
+    "credits": 3,
+    "department": "ETE"
+  },
+  {
+    "courseCode": "ETE 1112",
+    "courseName": "Computer Fundamentals and Programming with C",
+    "semester": "1st Year Odd",
+    "credits": 3,
+    "department": "ETE"
+  },
+  {
+    "courseCode": "ETE 1113",
+    "courseName": "Session Based on ETE 1111",
+    "semester": "1st Year Odd",
+    "credits": 1.5,
+    "department": "ETE"
+  },
+  {
+    "courseCode": "ETE 1114",
+    "courseName": "Session Based on ETE 1113",
+    "semester": "1st Year Odd",
+    "credits": 1.5,
+    "department": "ETE"
+  },
+  {
+    "courseCode": "Phy 1115",
+    "courseName": "Physics",
+    "semester": "1st Year Odd",
+    "credits": 3,
+    "department": "Physics"
+  },
+  {
+    "courseCode": "Math 1115",
+    "courseName": "Calculus and Differential Equations",
+    "semester": "1st Year Odd",
+    "credits": 3,
+    "department": "Mathematics"
+  },
+  {
+    "courseCode": "Hum 1115",
+    "courseName": "Communicative English",
+    "semester": "1st Year Odd",
+    "credits": 3,
+    "department": "Humanities"
+  },
+  {
+    "courseCode": "Hum 1116",
+    "courseName": "English Language Lab",
+    "semester": "1st Year Odd",
+    "credits": 1.5,
+    "department": "Humanities"
+  },
+  {
+    "courseCode": "ETE 1211",
+    "courseName": "Analog Electronics-I",
+    "semester": "1st Year Even",
+    "credits": 3,
+    "department": "ETE"
+  },
+  {
+    "courseCode": "ETE 1212",
+    "courseName": "Session Based on ETE 1211",
+    "semester": "1st Year Even",
+    "credits": 1.5,
+    "department": "ETE"
+  },
+  {
+    "courseCode": "ETE 1213",
+    "courseName": "Digital Electronics",
+    "semester": "1st Year Even",
+    "credits": 3,
+    "department": "ETE"
+  },
+  {
+    "courseCode": "ETE 1214",
+    "courseName": "Session Based on ETE 1213",
+    "semester": "1st Year Even",
+    "credits": 1.5,
+    "department": "ETE"
+  },
+  {
+    "courseCode": "EEE 1253",
+    "courseName": "Electrical Machine",
+    "semester": "1st Year Even",
+    "credits": 3,
+    "department": "EEE"
+  },
+  {
+    "courseCode": "EEE 1254",
+    "courseName": "Session Based on EEE 1253",
+    "semester": "1st Year Even",
+    "credits": 1.5,
+    "department": "EEE"
+  },
+  {
+    "courseCode": "Math 1215",
+    "courseName": "Linear Algebra & Three-Dimensional Geometry",
+    "semester": "1st Year Even",
+    "credits": 3,
+    "department": "Mathematics"
+  },
+  {
+    "courseCode": "Hum 1215",
+    "courseName": "Financial Accounts & Economic Analysis",
+    "semester": "1st Year Even",
+    "credits": 3,
+    "department": "Humanities"
+  },
+  {
+    "courseCode": "ETE 2110",
+    "courseName": "Electronic Circuit Design and Simulation Lab",
+    "semester": "2nd Year Odd",
+    "credits": 1.5,
+    "department": "ETE"
+  },
+  {
+    "courseCode": "ETE 2111",
+    "courseName": "Analog Electronics-II",
+    "semester": "2nd Year Odd",
+    "credits": 3,
+    "department": "ETE"
+  },
+  {
+    "courseCode": "ETE 2112",
+    "courseName": "Session Based on ETE 2111",
+    "semester": "2nd Year Odd",
+    "credits": 1.5,
+    "department": "ETE"
+  },
+  {
+    "courseCode": "ETE 2113",
+    "courseName": "Analog Communication",
+    "semester": "2nd Year Odd",
+    "credits": 3,
+    "department": "ETE"
+  },
+  {
+    "courseCode": "ETE 2114",
+    "courseName": "Session Based on ETE 2113",
+    "semester": "2nd Year Odd",
+    "credits": 1.5,
+    "department": "ETE"
+  },
+  {
+    "courseCode": "ETE 2115",
+    "courseName": "Signal and System",
+    "semester": "2nd Year Odd",
+    "credits": 3,
+    "department": "ETE"
+  },
+  {
+    "courseCode": "ETE 2116",
+    "courseName": "Session Based on ETE 2115",
+    "semester": "2nd Year Odd",
+    "credits": 1.5,
+    "department": "ETE"
+  },
+  {
+    "courseCode": "CSE 2153",
+    "courseName": "Data Structure and Algorithm",
+    "semester": "2nd Year Odd",
+    "credits": 3,
+    "department": "CSE"
+  },
+  {
+    "courseCode": "Math 2115",
+    "courseName": "Complex Variable and Statistical Analysis",
+    "semester": "2nd Year Odd",
+    "credits": 3,
+    "department": "Mathematics"
+  },
+  {
+    "courseCode": "ETE 2200",
+    "courseName": "Project Design and Development-I",
+    "semester": "2nd Year Even",
+    "credits": 3,
+    "department": "ETE"
+  },
+  {
+    "courseCode": "ETE 2211",
+    "courseName": "Power Electronics",
+    "semester": "2nd Year Even",
+    "credits": 3,
+    "department": "ETE"
+  },
+  {
+    "courseCode": "ETE 2212",
+    "courseName": "Session Based on ETE 2211",
+    "semester": "2nd Year Even",
+    "credits": 1.5,
+    "department": "ETE"
+  },
+  {
+    "courseCode": "ETE 2213",
+    "courseName": "EM Fields and Waves",
+    "semester": "2nd Year Even",
+    "credits": 3,
+    "department": "ETE"
+  },
+  {
+    "courseCode": "CSE 2253",
+    "courseName": "Database Management System",
+    "semester": "2nd Year Even",
+    "credits": 3,
+    "department": "CSE"
+  },
+  {
+    "courseCode": "CSE 2254",
+    "courseName": "Session Based on CSE 2253",
+    "semester": "2nd Year Even",
+    "credits": 1.5,
+    "department": "CSE"
+  },
+  {
+    "courseCode": "ETE 3111",
+    "courseName": "Digital Communication",
+    "semester": "3rd Year Odd",
+    "credits": 3,
+    "department": "ETE"
+  },
+  {
+    "courseCode": "ETE 3112",
+    "courseName": "Session Based on ETE 3111",
+    "semester": "3rd Year Odd",
+    "credits": 1.5,
+    "department": "ETE"
+  },
+  {
+    "courseCode": "ETE 3113",
+    "courseName": "Microwave Engineering",
+    "semester": "3rd Year Odd",
+    "credits": 3,
+    "department": "ETE"
+  },
+  {
+    "courseCode": "ETE 3114",
+    "courseName": "Session Based on ETE 3113",
+    "semester": "3rd Year Odd",
+    "credits": 1.5,
+    "department": "ETE"
+  },
+  {
+    "courseCode": "ETE 3115",
+    "courseName": "Numerical Methods in Engineering",
+    "semester": "3rd Year Odd",
+    "credits": 3,
+    "department": "ETE"
+  },
+  {
+    "courseCode": "ETE 3116",
+    "courseName": "Session Based on ETE 3115",
+    "semester": "3rd Year Odd",
+    "credits": 1.5,
+    "department": "ETE"
+  },
+  {
+    "courseCode": "ETE 3117",
+    "courseName": "Control System",
+    "semester": "3rd Year Odd",
+    "credits": 3,
+    "department": "ETE"
+  },
+  {
+    "courseCode": "ETE 3118",
+    "courseName": "Session Based on ETE 3117",
+    "semester": "3rd Year Odd",
+    "credits": 1.5,
+    "department": "ETE"
+  },
+  {
+    "courseCode": "EEE 3153",
+    "courseName": "Power System",
+    "semester": "3rd Year Odd",
+    "credits": 3,
+    "department": "EEE"
+  },
+  {
+    "courseCode": "CSE 3154",
+    "courseName": "Web Programming",
+    "semester": "3rd Year Odd",
+    "credits": 3,
+    "department": "CSE"
+  },
+  {
+    "courseCode": "ETE 3200",
+    "courseName": "Project Design and Development-II",
+    "semester": "3rd Year Even",
+    "credits": 3,
+    "department": "ETE"
+  },
+  {
+    "courseCode": "ETE 3211",
+    "courseName": "Fiber Optic Communication",
+    "semester": "3rd Year Even",
+    "credits": 3,
+    "department": "ETE"
+  },
+  {
+    "courseCode": "ETE 3212",
+    "courseName": "Session Based on ETE 3211",
+    "semester": "3rd Year Even",
+    "credits": 1.5,
+    "department": "ETE"
+  },
+  {
+    "courseCode": "ETE 3213",
+    "courseName": "Antennas and Propagation",
+    "semester": "3rd Year Even",
+    "credits": 3,
+    "department": "ETE"
+  },
+  {
+    "courseCode": "ETE 3214",
+    "courseName": "Session Based on ETE 3213",
+    "semester": "3rd Year Even",
+    "credits": 1.5,
+    "department": "ETE"
+  },
+  {
+    "courseCode": "ETE 3215",
+    "courseName": "Digital Signal Processing",
+    "semester": "3rd Year Even",
+    "credits": 3,
+    "department": "ETE"
+  },
+  {
+    "courseCode": "ETE 4100",
+    "courseName": "Project and Thesis",
+    "semester": "4th Year Odd",
+    "credits": 6,
+    "department": "ETE"
+  },
+  {
+    "courseCode": "ETE 4111",
+    "courseName": "Wireless and Mobile Communications",
+    "semester": "4th Year Odd",
+    "credits": 3,
+    "department": "ETE"
+  },
+  {
+    "courseCode": "ETE 4112",
+    "courseName": "Session Based on ETE 4111",
+    "semester": "4th Year Odd",
+    "credits": 1.5,
+    "department": "ETE"
+  },
+  {
+    "courseCode": "ETE 4113",
+    "courseName": "VLSI Design",
+    "semester": "4th Year Odd",
+    "credits": 3,
+    "department": "ETE"
+  },
+  {
+    "courseCode": "ETE 4114",
+    "courseName": "Session Based on ETE 4113",
+    "semester": "4th Year Odd",
+    "credits": 1.5,
+    "department": "ETE"
+  },
+  {
+    "courseCode": "ETE 4115",
+    "courseName": "Microprocessor and Interfacing",
+    "semester": "4th Year Odd",
+    "credits": 3,
+    "department": "ETE"
+  },
+  {
+    "courseCode": "ETE 4116",
+    "courseName": "Session Based on ETE 4115",
+    "semester": "4th Year Odd",
+    "credits": 1.5,
+    "department": "ETE"
+  },
+  {
+    "courseCode": "ETE 4117",
+    "courseName": "Data Communication and Computer Networks",
+    "semester": "4th Year Odd",
+    "credits": 3,
+    "department": "ETE"
+  },
+  {
+    "courseCode": "ETE 4118",
+    "courseName": "Session Based on ETE 4117",
+    "semester": "4th Year Odd",
+    "credits": 1.5,
+    "department": "ETE"
+  },
+  {
+    "courseCode": "ETE 4120",
+    "courseName": "Industrial Training",
+    "semester": "4th Year Odd",
+    "credits": 2,
+    "department": "ETE"
+  },
+  {
+    "courseCode": "ETE 4200",
+    "courseName": "Project and Thesis",
+    "semester": "4th Year Even",
+    "credits": 6,
+    "department": "ETE"
+  },
+  {
+    "courseCode": "ETE 4211",
+    "courseName": "Telecommunication Engineering",
+    "semester": "4th Year Even",
+    "credits": 3,
+    "department": "ETE"
+  },
+  {
+    "courseCode": "ETE 4212",
+    "courseName": "Session Based on ETE 4211",
+    "semester": "4th Year Even",
+    "credits": 1.5,
+    "department": "ETE"
+  },
+  {
+    "courseCode": "ETE 4213",
+    "courseName": "Satellite Communication and Radar",
+    "semester": "4th Year Even",
+    "credits": 3,
+    "department": "ETE"
+  },
+  {
+    "courseCode": "ETE 4214",
+    "courseName": "Session Based on ETE 4213",
+    "semester": "4th Year Even",
+    "credits": 1.5,
+    "department": "ETE"
+  },
+  {
+    "courseCode": "ETE 4215",
+    "courseName": "Machine Learning",
+    "semester": "4th Year Even",
+    "credits": 3,
+    "department": "ETE"
+  },
+  {
+    "courseCode": "Hum 4215",
+    "courseName": "Project Management and Legal Issues",
+    "semester": "4th Year Even",
+    "credits": 3,
+    "department": "Humanities"
+  },
+  {
+    "courseCode": "ETE 3221",
+    "courseName": "Microwave Devices",
+    "semester": "Elective I",
+    "credits": 3,
+    "department": "ETE"
+  },
+  {
+    "courseCode": "ETE 3222",
+    "courseName": "Session Based on ETE 3221",
+    "semester": "Elective I",
+    "credits": 1.5,
+    "department": "ETE"
+  },
+  {
+    "courseCode": "ETE 3223",
+    "courseName": "Numerical Techniques in Electromagnetics",
+    "semester": "Elective I",
+    "credits": 3,
+    "department": "ETE"
+  },
+  {
+    "courseCode": "ETE 3224",
+    "courseName": "Session Based on ETE 3223",
+    "semester": "Elective I",
+    "credits": 1.5,
+    "department": "ETE"
+  },
+  {
+    "courseCode": "ETE 3225",
+    "courseName": "Digital Image Processing",
+    "semester": "Elective I",
+    "credits": 3,
+    "department": "ETE"
+  },
+  {
+    "courseCode": "ETE 3226",
+    "courseName": "Session Based on ETE 3225",
+    "semester": "Elective I",
+    "credits": 1.5,
+    "department": "ETE"
+  },
+  {
+    "courseCode": "ETE 4121",
+    "courseName": "Multimedia Communication",
+    "semester": "Elective II",
+    "credits": 3,
+    "department": "ETE"
+  },
+  {
+    "courseCode": "ETE 4123",
+    "courseName": "Biomedical Engineering",
+    "semester": "Elective II",
+    "credits": 3,
+    "department": "ETE"
+  },
+  {
+    "courseCode": "ETE 4125",
+    "courseName": "Radio Wave Propagation",
+    "semester": "Elective II",
+    "credits": 3,
+    "department": "ETE"
+  },
+  {
+    "courseCode": "ETE 4127",
+    "courseName": "Spread Spectrum and CDMA Technology",
+    "semester": "Elective II",
+    "credits": 3,
+    "department": "ETE"
+  },
+  {
+    "courseCode": "ETE 4217",
+    "courseName": "Internet of Things (IoT)",
+    "semester": "Elective III",
+    "credits": 3,
+    "department": "ETE"
+  },
+  {
+    "courseCode": "ETE 4219",
+    "courseName": "Advanced Solid-State Devices",
+    "semester": "Elective III",
+    "credits": 3,
+    "department": "ETE"
+  },
+  {
+    "courseCode": "ETE 4221",
+    "courseName": "Microcontroller and Embedded System",
+    "semester": "Elective III",
+    "credits": 3,
+    "department": "ETE"
+  },
+  {
+    "courseCode": "ETE 4223",
+    "courseName": "Engineering Materials",
+    "semester": "Elective III",
+    "credits": 3,
+    "department": "ETE"
+  },
+  {
+    "courseCode": "ETE 4225",
+    "courseName": "Neural Network & Fuzzy Systems",
+    "semester": "Elective III",
+    "credits": 3,
+    "department": "ETE"
+  },
+  {
+    "courseCode": "ETE 4227",
+    "courseName": "Operating System",
+    "semester": "Elective III",
+    "credits": 3,
+    "department": "ETE"
+  }
+]

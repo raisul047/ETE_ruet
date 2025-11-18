@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Manage Class Routine - Admin Panel</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --primary-color: #3b82f6;
+        --secondary-color: #f97316;
+        --success-color: #10b981;
+        --danger-color: #ef4444;
+        --warning-color: #f59e0b;
+        --dark: #1e293b;
+        --light: #f8fafc;
+        --border: #e2e8f0;
+        --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+        --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+      }
+
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: var(--dark);
+        min-height: 100vh;
+        padding: 2rem 1rem;
+      }
+
+      .container {
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      header {
+        background: white;
+        padding: 2rem;
+        border-radius: 12px;
+        margin-bottom: 2rem;
+        box-shadow: var(--shadow-lg);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo-section {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .logo-img {
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: 700;
+        font-size: 1.5rem;
+      }
+
+      .header-text h1 {
+        font-size: 1.5rem;
+        color: var(--dark);
+      }
+
+      .header-text p {
+        color: #6b7280;
+        font-size: 0.9rem;
+      }
+
+      .logout-btn {
+        background: var(--danger-color);
+        color: white;
+        border: none;
+        padding: 0.75rem 1.5rem;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.3s ease;
+      }
+
+      .logout-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-md);
+      }
+
+      .tabs {
+        display: flex;
+        gap: 1rem;
+        margin-bottom: 2rem;
+        background: white;
+        padding: 1rem;
+        border-radius: 12px;
+        box-shadow: var(--shadow-md);
+        overflow-x: auto;
+      }
+
+      .tab-btn {
+        padding: 0.75rem 1.5rem;
+        border: 2px solid var(--border);
+        background: white;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+        white-space: nowrap;
+        transition: all 0.3s ease;
+      }
+
+      .tab-btn:hover {
+        border-color: var(--primary-color);
+        color: var(--primary-color);
+      }
+
+      .tab-btn.active {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border-color: transparent;
+      }
+
+      .tab-content {
+        display: none;
+      }
+
+      .tab-content.active {
+        display: block;
+      }
+
+      .card {
+        background: white;
+        padding: 2rem;
+        border-radius: 12px;
+        box-shadow: var(--shadow-md);
+        margin-bottom: 2rem;
+      }
+
+      .card-title {
+        font-size: 1.25rem;
+        font-weight: 600;
+        margin-bottom: 1.5rem;
+        color: var(--dark);
+      }
+
+      .form-group {
+        margin-bottom: 1.5rem;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 0.5rem;
+        color: var(--dark);
+        font-weight: 600;
+      }
+
+      input[type="text"],
+      input[type="number"],
+      select,
+      textarea {
+        width: 100%;
+        padding: 0.75rem;
+        border: 2px solid var(--border);
+        border-radius: 8px;
+        font-family: inherit;
+        font-size: 0.95rem;
+        transition: border-color 0.3s ease;
+      }
+
+      input:focus,
+      select:focus,
+      textarea:focus {
+        outline: none;
+        border-color: var(--primary-color);
+      }
+
+      .form-row {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+      }
+
+      .btn {
+        padding: 0.75rem 1.5rem;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.3s ease;
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-md);
+      }
+
+      .btn-secondary {
+        background: var(--light);
+        color: var(--primary-color);
+        border: 2px solid var(--primary-color);
+      }
+
+      .btn-secondary:hover {
+        background: rgba(59, 130, 246, 0.05);
+      }
+
+      .btn-danger {
+        background: var(--danger-color);
+        color: white;
+      }
+
+      .btn-danger:hover {
+        opacity: 0.9;
+      }
+
+      .btn-small {
+        padding: 0.5rem 1rem;
+        font-size: 0.9rem;
+      }
+
+      .message {
+        padding: 1rem;
+        border-radius: 8px;
+        margin-bottom: 1rem;
+        border-left: 4px solid;
+      }
+
+      .success {
+        background: rgba(16, 185, 129, 0.1);
+        color: var(--success-color);
+        border-color: var(--success-color);
+      }
+
+      .error {
+        background: rgba(239, 68, 68, 0.1);
+        color: var(--danger-color);
+        border-color: var(--danger-color);
+      }
+
+      .table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 1rem;
+      }
+
+      .table th {
+        background: var(--light);
+        padding: 1rem;
+        text-align: left;
+        font-weight: 600;
+        color: var(--dark);
+        border-bottom: 2px solid var(--border);
+      }
+
+      .table td {
+        padding: 1rem;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .table tbody tr:hover {
+        background: var(--light);
+      }
+
+      .class-entry {
+        background: var(--light);
+        padding: 1rem;
+        border-radius: 8px;
+        margin-bottom: 1rem;
+        border-left: 4px solid var(--primary-color);
+      }
+
+      .class-entry-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 0.5rem;
+      }
+
+      .class-entry-title {
+        font-weight: 600;
+        color: var(--dark);
+      }
+
+      .class-entry-actions {
+        display: flex;
+        gap: 0.5rem;
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 0.25rem 0.75rem;
+        border-radius: 6px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        background: rgba(59, 130, 246, 0.1);
+        color: var(--primary-color);
+      }
+
+      .import-area {
+        border: 2px dashed var(--primary-color);
+        border-radius: 10px;
+        padding: 2rem;
+        text-align: center;
+        background: rgba(59, 130, 246, 0.05);
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .import-area:hover {
+        background: rgba(59, 130, 246, 0.1);
+        border-color: var(--secondary-color);
+      }
+
+      .import-area input {
+        display: none;
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+        margin-bottom: 2rem;
+      }
+
+      .stat-card {
+        background: white;
+        padding: 1.5rem;
+        border-radius: 12px;
+        box-shadow: var(--shadow-md);
+        border-left: 4px solid var(--primary-color);
+      }
+
+      .stat-label {
+        color: #6b7280;
+        font-size: 0.9rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .stat-value {
+        font-size: 2rem;
+        font-weight: 700;
+        color: var(--dark);
+      }
+
+      .loading {
+        text-align: center;
+        padding: 2rem;
+        color: #6b7280;
+      }
+
+      @media (max-width: 768px) {
+        header {
+          flex-direction: column;
+          gap: 1rem;
+          text-align: center;
+        }
+
+        .tabs {
+          flex-wrap: wrap;
+        }
+
+        .form-row {
+          grid-template-columns: 1fr;
+        }
+
+        .class-entry-header {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        .class-entry-actions {
+          margin-top: 0.5rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <div class="logo-section">
+          <div class="logo-img">RUET</div>
+          <div class="header-text">
+            <h1>Manage Class Routine</h1>
+            <p>Admin Panel</p>
+          </div>
+        </div>
+        <button class="logout-btn" onclick="logout()">Logout</button>
+      </header>
+
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('upload')">
+          📥 Import Routine
+        </button>
+        <button class="tab-btn" onclick="switchTab('view')">
+          👁️ View Routine
+        </button>
+        <button class="tab-btn" onclick="switchTab('stats')">
+          📊 Statistics
+        </button>
+      </div>
+
+      <!-- Upload Tab -->
+      <div id="upload" class="tab-content active">
+        <div class="card">
+          <div class="card-title">📥 Import Class Routine (Bulk Upload)</div>
+          <p style="color: #6b7280; margin-bottom: 1rem">
+            Upload routine data as JSON. Existing routines for selected series
+            will be replaced.
+          </p>
+
+          <div
+            class="import-area"
+            onclick="document.getElementById('routineFile').click()"
+            ondragover="this.style.background='rgba(59, 130, 246, 0.15)'"
+            ondragleave="this.style.background='rgba(59, 130, 246, 0.05)'"
+            ondrop="handleFileDrop(event)"
+          >
+            <input type="file" id="routineFile" accept=".json" />
+            <div style="font-size: 2rem; margin-bottom: 0.5rem">📄</div>
+            <p style="margin: 0">Drag and drop JSON file or click to select</p>
+            <small style="color: #6b7280"
+              >Upload a JSON file with routine data</small
+            >
+          </div>
+
+          <div id="uploadMessage" style="margin-top: 1rem"></div>
+
+          <div
+            style="
+              background: var(--light);
+              padding: 1rem;
+              border-radius: 8px;
+              margin-top: 1rem;
+            "
+          >
+            <p style="font-weight: 600; margin-bottom: 0.5rem">
+              📋 JSON Format Example:
+            </p>
+            <pre
+              style="overflow-x: auto; font-size: 0.85rem; color: #6b7280"
+            ><code>[
+  {
+    "series": 20,
+    "day": "Saturday",
+    "classes": [
+      {
+        "period": "1st (8:00-8:50)",
+        "courseCode": "ETE 3200",
+        "courseName": "Project Design & Development",
+        "teachers": [{"initial": "MKH", "fullName": "Dr. Md. Kamal Hossain"}],
+        "room": "301",
+        "type": "Theory"
+      }
+    ]
+  }
+]</code></pre>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">🛠️ Quick Entry</div>
+          <form id="quickEntryForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="quickSeries">Series *</label>
+                <select id="quickSeries" required>
+                  <option value="">Select Series</option>
+                  <option value="20">20 Series</option>
+                  <option value="21">21 Series</option>
+                  <option value="22">22 Series</option>
+                  <option value="23">23 Series</option>
+                  <option value="24">24 Series</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="quickDay">Day *</label>
+                <select id="quickDay" required>
+                  <option value="">Select Day</option>
+                  <option value="Saturday">Saturday</option>
+                  <option value="Sunday">Sunday</option>
+                  <option value="Monday">Monday</option>
+                  <option value="Tuesday">Tuesday</option>
+                  <option value="Wednesday">Wednesday</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="classesContainer"></div>
+
+            <div style="display: flex; gap: 1rem; margin-top: 1rem">
+              <button
+                type="button"
+                class="btn btn-secondary"
+                onclick="addClassField()"
+              >
+                ➕ Add Class
+              </button>
+              <button type="submit" class="btn btn-primary">💾 Save</button>
+            </div>
+          </form>
+          <div id="quickEntryMessage" style="margin-top: 1rem"></div>
+        </div>
+      </div>
+
+      <!-- View Tab -->
+      <div id="view" class="tab-content">
+        <div class="card">
+          <div class="card-title">👁️ View Routine</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="viewSeries">Select Series</label>
+              <select id="viewSeries" onchange="loadRoutineForView()">
+                <option value="">Select Series</option>
+                <option value="20">20 Series</option>
+                <option value="21">21 Series</option>
+                <option value="22">22 Series</option>
+                <option value="23">23 Series</option>
+                <option value="24">24 Series</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="viewContainer"></div>
+        </div>
+      </div>
+
+      <!-- Stats Tab -->
+      <div id="stats" class="tab-content">
+        <div class="card">
+          <div class="card-title">📊 Routine Statistics</div>
+          <button class="btn btn-primary" onclick="loadStats()">
+            🔄 Refresh Statistics
+          </button>
+          <div id="statsContainer" style="margin-top: 1rem"></div>
+        </div>
+      </div>
+    </div>
+
+    <script src="/routineAdmin.js"></script>
+  </body>
+</html>

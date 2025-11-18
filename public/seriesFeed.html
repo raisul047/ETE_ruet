@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Series Feed - RUET ETE</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      .feed-container {
+        max-width: 800px;
+        margin: 20px auto;
+        padding: 20px;
+      }
+
+      .series-header {
+        text-align: center;
+        margin-bottom: 30px;
+        padding: 20px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border-radius: 10px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      .series-header h1 {
+        margin: 0;
+        font-size: 2.5em;
+      }
+
+      .series-header p {
+        margin: 10px 0 0 0;
+        font-size: 1.1em;
+        opacity: 0.9;
+      }
+
+      .feed-posts {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .post-card {
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+        transition: box-shadow 0.3s ease;
+      }
+
+      .post-card:hover {
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      }
+
+      .post-header {
+        padding: 15px;
+        border-bottom: 1px solid #eee;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .post-creator {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex: 1;
+      }
+
+      .creator-avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: bold;
+        font-size: 1.2em;
+      }
+
+      .creator-info h3 {
+        margin: 0;
+        font-size: 1em;
+        font-weight: 600;
+      }
+
+      .creator-info p {
+        margin: 5px 0 0 0;
+        font-size: 0.85em;
+        color: #888;
+      }
+
+      .post-time {
+        font-size: 0.85em;
+        color: #888;
+      }
+
+      .post-content {
+        padding: 15px;
+      }
+
+      .post-title {
+        font-size: 1.3em;
+        font-weight: 600;
+        margin: 0 0 10px 0;
+        color: #333;
+      }
+
+      .post-description {
+        margin: 10px 0;
+        color: #555;
+        line-height: 1.5;
+        font-size: 0.95em;
+      }
+
+      .post-meta {
+        display: flex;
+        gap: 15px;
+        font-size: 0.85em;
+        color: #999;
+        margin-top: 10px;
+      }
+
+      .meta-item {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+
+      .file-attachment {
+        margin: 15px 0;
+        padding: 15px;
+        background: #f5f5f5;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .file-icon {
+        width: 50px;
+        height: 50px;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5em;
+        background: white;
+      }
+
+      .file-info h4 {
+        margin: 0;
+        font-size: 0.95em;
+        font-weight: 600;
+      }
+
+      .file-info p {
+        margin: 5px 0 0 0;
+        font-size: 0.85em;
+        color: #888;
+      }
+
+      .file-image {
+        width: 100%;
+        border-radius: 8px;
+        margin: 10px 0;
+        max-height: 400px;
+        object-fit: cover;
+      }
+
+      .post-actions {
+        padding: 10px 15px;
+        border-top: 1px solid #eee;
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .action-button {
+        flex: 1;
+        padding: 10px;
+        border: none;
+        background: none;
+        color: #666;
+        font-size: 0.95em;
+        cursor: pointer;
+        border-radius: 5px;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        font-weight: 500;
+      }
+
+      .action-button:hover {
+        background: #f0f0f0;
+        color: #333;
+      }
+
+      .action-button.liked {
+        color: #e74c3c;
+      }
+
+      .action-button.liked:hover {
+        background: #ffe0e0;
+      }
+
+      .comments-section {
+        padding: 15px;
+        border-top: 1px solid #eee;
+        display: none;
+      }
+
+      .comments-section.show {
+        display: block;
+      }
+
+      .comment {
+        margin-bottom: 15px;
+        padding-bottom: 15px;
+        border-bottom: 1px solid #eee;
+      }
+
+      .comment:last-child {
+        border-bottom: none;
+        margin-bottom: 0;
+        padding-bottom: 0;
+      }
+
+      .comment-header {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 8px;
+      }
+
+      .comment-avatar {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 0.85em;
+        font-weight: bold;
+      }
+
+      .comment-author {
+        font-weight: 600;
+        font-size: 0.9em;
+      }
+
+      .comment-time {
+        font-size: 0.8em;
+        color: #999;
+      }
+
+      .comment-text {
+        padding: 8px;
+        background: #f5f5f5;
+        border-radius: 8px;
+        margin: 8px 0;
+        font-size: 0.9em;
+        word-wrap: break-word;
+      }
+
+      .comment-actions {
+        font-size: 0.85em;
+        display: flex;
+        gap: 10px;
+      }
+
+      .comment-actions button {
+        background: none;
+        border: none;
+        color: #999;
+        cursor: pointer;
+        padding: 0;
+        font-size: 0.9em;
+      }
+
+      .comment-actions button:hover {
+        color: #e74c3c;
+      }
+
+      .comment-form {
+        padding: 15px 0;
+        border-top: 1px solid #eee;
+        display: flex;
+        gap: 10px;
+      }
+
+      .comment-form input {
+        flex: 1;
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 20px;
+        font-size: 0.9em;
+        font-family: inherit;
+      }
+
+      .comment-form button {
+        padding: 10px 20px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+        border-radius: 20px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: transform 0.2s ease;
+      }
+
+      .comment-form button:hover {
+        transform: translateY(-2px);
+      }
+
+      .no-posts {
+        text-align: center;
+        padding: 40px 20px;
+        color: #999;
+      }
+
+      .no-posts p {
+        font-size: 1.1em;
+        margin: 0;
+      }
+
+      .global-badge {
+        display: inline-block;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 0.75em;
+        font-weight: 600;
+        margin-left: 10px;
+      }
+
+      @media (max-width: 768px) {
+        .feed-container {
+          padding: 10px;
+        }
+
+        .series-header h1 {
+          font-size: 1.8em;
+        }
+
+        .post-card {
+          border-radius: 5px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="navbar-container">
+        <div class="navbar-logo">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/a/ac/RUET_LOGO.png"
+            alt="RUET"
+            class="logo-img"
+          />
+          <span class="logo-text">RUET ETE</span>
+        </div>
+        <ul class="nav-menu">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li>
+            <a href="studentDashboard.html" class="nav-link">Dashboard</a>
+          </li>
+          <li><a href="#" class="nav-link" id="logoutBtn">Logout</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="feed-container">
+      <div class="series-header">
+        <h1 id="seriesTitle">Series Feed</h1>
+        <p id="seriesSubtitle">Stay updated with the latest notices</p>
+      </div>
+
+      <div class="feed-posts" id="feedPosts">
+        <div class="no-posts">
+          <p>Loading notices...</p>
+        </div>
+      </div>
+    </div>
+
+    <script src="seriesFeed.js"></script>
+  </body>
+</html>

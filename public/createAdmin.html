@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Create Admin - RUET ETE</title>
+    <link rel="stylesheet" href="/style.css" />
+    <style>
+      body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        background: linear-gradient(135deg, #1e40af 0%, #1e3a8a 100%);
+      }
+
+      .create-container {
+        background: white;
+        padding: 2.5rem;
+        border-radius: 16px;
+        box-shadow: 0 20px 60px rgba(30, 64, 175, 0.3);
+        width: 100%;
+        max-width: 450px;
+        animation: slideUp 0.4s ease;
+      }
+
+      @keyframes slideUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .create-header {
+        text-align: center;
+        margin-bottom: 2rem;
+      }
+
+      .create-logo {
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(135deg, #1e40af, #3b82f6);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: bold;
+        font-size: 1.5rem;
+        margin: 0 auto 1rem;
+        box-shadow: 0 4px 12px rgba(30, 64, 175, 0.2);
+      }
+
+      .create-header h1 {
+        margin: 0 0 0.5rem 0;
+        color: #1e40af;
+        font-size: 1.8rem;
+      }
+
+      .create-header p {
+        color: #6b7280;
+        margin: 0;
+      }
+
+      .create-form {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+
+      .form-group {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .form-group label {
+        color: #1e40af;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+      }
+
+      .form-group input {
+        padding: 12px 14px;
+        border: 2px solid #e6e9ee;
+        border-radius: 8px;
+        font-size: 0.95rem;
+        transition: all 0.3s ease;
+        font-family: inherit;
+      }
+
+      .form-group input:focus {
+        outline: none;
+        border-color: #3b82f6;
+        box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.1);
+      }
+
+      .create-form button {
+        padding: 12px;
+        background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        margin-top: 1rem;
+      }
+
+      .create-form button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(30, 64, 175, 0.2);
+      }
+
+      #message {
+        padding: 12px;
+        border-radius: 8px;
+        text-align: center;
+        font-weight: 500;
+        min-height: 20px;
+      }
+
+      #message.success {
+        background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
+        color: #15803d;
+        border-left: 4px solid #0a8a45;
+      }
+
+      #message.error {
+        background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+        color: #be123c;
+        border-left: 4px solid #e02424;
+      }
+
+      .back-link {
+        text-align: center;
+        margin-top: 1.5rem;
+      }
+
+      .back-link a {
+        color: #3b82f6;
+        text-decoration: none;
+        font-weight: 600;
+        transition: color 0.3s ease;
+      }
+
+      .back-link a:hover {
+        color: #1e40af;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="create-container">
+      <div class="create-header">
+        <div class="create-logo">RUET</div>
+        <h1>Create Admin Account</h1>
+        <p>Electronics and Telecommunication Engineering</p>
+      </div>
+
+      <form id="createAdminForm" class="create-form">
+        <div class="form-group">
+          <label for="adminEmail">Admin Email</label>
+          <input
+            type="email"
+            id="adminEmail"
+            placeholder="Enter admin email"
+            required
+          />
+        </div>
+        <div class="form-group">
+          <label for="adminPassword">Password</label>
+          <input
+            type="password"
+            id="adminPassword"
+            placeholder="Enter a secure password"
+            required
+          />
+        </div>
+        <button type="submit">Create Admin Account</button>
+      </form>
+
+      <div id="message"></div>
+
+      <div class="back-link">
+        <a href="/">← Back to Home</a>
+      </div>
+    </div>
+
+    <script src="/createAdmin.js"></script>
+  </body>
+</html>

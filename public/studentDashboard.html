@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Dashboard - RUET ETE</title>
+    <link rel="stylesheet" href="/style.css" />
+    <style>
+      .student-info {
+        background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+        color: white;
+        padding: 2rem;
+        border-radius: 12px;
+        margin-bottom: 2rem;
+        box-shadow: var(--shadow-lg);
+      }
+
+      .student-info h2 {
+        color: white;
+        margin: 0 0 1rem 0;
+      }
+
+      .info-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+      }
+
+      .info-item {
+        background: rgba(255, 255, 255, 0.1);
+        padding: 1.5rem;
+        border-radius: 8px;
+        border-left: 3px solid #fbbf24;
+      }
+
+      .info-label {
+        font-size: 0.85rem;
+        opacity: 0.9;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 0.5rem;
+      }
+
+      .info-value {
+        font-size: 1.3rem;
+        font-weight: 700;
+      }
+
+      .courses-section {
+        margin-bottom: 2rem;
+      }
+
+      .section-title {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+        font-size: 1.3rem;
+        color: #1e40af;
+        font-weight: 700;
+      }
+
+      .section-title::before {
+        content: "";
+        width: 4px;
+        height: 24px;
+        background: linear-gradient(135deg, #1e40af, #f59e0b);
+        border-radius: 2px;
+      }
+
+      .courses-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+      }
+
+      .course-card {
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: var(--shadow-md);
+        transition: all 0.3s ease;
+        border-left: 4px solid #3b82f6;
+      }
+
+      .course-card:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-lg);
+      }
+
+      .course-header {
+        background: linear-gradient(135deg, #3b82f6 0%, #06b6d4 100%);
+        color: white;
+        padding: 1.5rem;
+      }
+
+      .course-code {
+        font-size: 0.85rem;
+        opacity: 0.9;
+        margin-bottom: 0.5rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .course-name {
+        font-size: 1.2rem;
+        font-weight: 700;
+        margin: 0;
+      }
+
+      .course-body {
+        padding: 1.5rem;
+      }
+
+      .course-info {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 1rem;
+        font-size: 0.9rem;
+      }
+
+      .course-info-item {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .course-info-label {
+        color: #6b7280;
+        font-size: 0.8rem;
+        margin-bottom: 0.3rem;
+        font-weight: 600;
+      }
+
+      .course-info-value {
+        color: #1e40af;
+        font-weight: 700;
+      }
+
+      .course-teacher {
+        background: linear-gradient(135deg, #f0f4ff 0%, #f8f9ff 100%);
+        padding: 1rem;
+        border-radius: 8px;
+        border-left: 3px solid #3b82f6;
+        margin-bottom: 1rem;
+      }
+
+      .course-teacher-label {
+        font-size: 0.8rem;
+        color: #6b7280;
+        margin-bottom: 0.3rem;
+        font-weight: 600;
+        text-transform: uppercase;
+      }
+
+      .course-teacher-name {
+        font-weight: 700;
+        color: #1e40af;
+      }
+
+      .course-actions {
+        display: flex;
+        gap: 0.5rem;
+      }
+
+      .course-actions button {
+        flex: 1;
+        padding: 0.75rem;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 0.9rem;
+        transition: all 0.3s ease;
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+        color: white;
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-md);
+      }
+
+      .btn-secondary {
+        background: #f0f4ff;
+        color: #1e40af;
+        border: 2px solid #3b82f6;
+      }
+
+      .btn-secondary:hover {
+        background: #e0e7ff;
+      }
+
+      .notices-section {
+        background: white;
+        border-radius: 12px;
+        padding: 2rem;
+        box-shadow: var(--shadow-md);
+      }
+
+      .notice-item {
+        background: linear-gradient(135deg, #f8f9ff 0%, #f0f4ff 100%);
+        padding: 1.5rem;
+        border-radius: 10px;
+        border-left: 4px solid #f59e0b;
+        margin-bottom: 1rem;
+        transition: all 0.3s ease;
+      }
+
+      .notice-item:hover {
+        box-shadow: var(--shadow-md);
+        transform: translateX(4px);
+      }
+
+      .notice-title {
+        font-weight: 700;
+        color: #1e40af;
+        margin: 0 0 0.5rem 0;
+        font-size: 1.1rem;
+      }
+
+      .notice-meta {
+        display: flex;
+        gap: 1rem;
+        color: #6b7280;
+        font-size: 0.85rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .notice-content {
+        color: #374151;
+        line-height: 1.6;
+      }
+
+      .empty-state {
+        text-align: center;
+        padding: 3rem 1rem;
+        color: #6b7280;
+      }
+
+      .empty-state-icon {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+      }
+
+      @media (max-width: 768px) {
+        .info-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .courses-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="header-content">
+        <div class="logo-section">
+          <div class="logo-img">RUET</div>
+          <div class="header-text">
+            <h1>Student Dashboard</h1>
+            <p>Electronics and Telecommunication Engineering</p>
+          </div>
+        </div>
+        <div class="user-info">
+          <div class="user-role" id="studentEmail">Student</div>
+          <div
+            class="profile-avatar-container"
+            onclick="openProfileDetailsModal()"
+          >
+            <div class="profile-avatar" id="avatarDisplay">
+              <div class="profile-avatar-placeholder">👨‍🎓</div>
+            </div>
+            <div class="profile-name">
+              <div class="profile-name-text" id="avatarName">Student</div>
+              <div class="profile-name-role">View Profile</div>
+            </div>
+          </div>
+          <button class="logout-btn" onclick="logout()">Logout</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="container">
+      <!-- Student Info Section -->
+      <div class="student-info">
+        <h2>Welcome, Student!</h2>
+        <div class="info-grid">
+          <div class="info-item">
+            <div class="info-label">Semester</div>
+            <div class="info-value" id="semesterInfo">--</div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">Series</div>
+            <div class="info-value" id="seriesInfo">--</div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">Enrolled Courses</div>
+            <div class="info-value" id="courseCountInfo">0</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Courses Section -->
+      <div class="courses-section">
+        <div class="section-title">📚 Your Courses</div>
+        <div id="coursesList" class="courses-grid"></div>
+      </div>
+
+      <!-- Notices Section -->
+      <div class="notices-section">
+        <div class="section-title">📢 Latest Notices</div>
+        <div id="noticesList"></div>
+      </div>
+    </div>
+
+    <!-- Profile Modal -->
+    <div
+      id="profileModal"
+      class="modal"
+      style="
+        display: none;
+        position: fixed;
+        z-index: 2000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5);
+        align-items: center;
+        justify-content: center;
+      "
+    >
+      <div
+        class="modal-content"
+        style="
+          background: white;
+          padding: 2.5rem;
+          border-radius: 15px;
+          width: 90%;
+          max-width: 600px;
+          box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+          animation: slideUp 0.3s ease-out;
+          max-height: 90vh;
+          overflow-y: auto;
+        "
+      >
+        <div
+          class="modal-header"
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid #f0f4ff;
+            padding-bottom: 1rem;
+          "
+        >
+          <h2 style="margin: 0; font-size: 1.5rem; color: #1e40af">
+            Edit Profile
+          </h2>
+          <button
+            class="close-btn"
+            onclick="closeProfileModal()"
+            style="
+              background: none;
+              border: none;
+              font-size: 1.5rem;
+              cursor: pointer;
+              color: #999;
+              transition: color 0.2s;
+            "
+          >
+            ×
+          </button>
+        </div>
+        <div
+          id="profileMessage"
+          class="modal-message"
+          style="
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            display: none;
+          "
+        ></div>
+        <form
+          id="studentProfileForm"
+          class="modal-form"
+          style="display: flex; flex-direction: column; gap: 1rem"
+        >
+          <div class="form-group" style="display: flex; flex-direction: column">
+            <label
+              style="
+                font-size: 0.85rem;
+                font-weight: 600;
+                margin-bottom: 0.3rem;
+                color: #1e40af;
+              "
+              >Bio</label
+            >
+            <textarea
+              id="profileBio"
+              placeholder="Tell us about yourself..."
+              style="
+                padding: 10px 12px;
+                border: 2px solid #e6e9ee;
+                border-radius: 8px;
+                font-family: inherit;
+                font-size: 0.9rem;
+                min-height: 80px;
+                resize: vertical;
+              "
+            ></textarea>
+          </div>
+          <div class="form-group" style="display: flex; flex-direction: column">
+            <label
+              style="
+                font-size: 0.85rem;
+                font-weight: 600;
+                margin-bottom: 0.3rem;
+                color: #1e40af;
+              "
+              >School Name</label
+            >
+            <input
+              type="text"
+              id="profileSchoolName"
+              placeholder="e.g., ABC High School"
+              style="
+                padding: 10px 12px;
+                border: 2px solid #e6e9ee;
+                border-radius: 8px;
+                font-family: inherit;
+                font-size: 0.9rem;
+              "
+            />
+          </div>
+          <div class="form-group" style="display: flex; flex-direction: column">
+            <label
+              style="
+                font-size: 0.85rem;
+                font-weight: 600;
+                margin-bottom: 0.3rem;
+                color: #1e40af;
+              "
+              >College Name</label
+            >
+            <input
+              type="text"
+              id="profileCollegeName"
+              placeholder="e.g., ABC College"
+              style="
+                padding: 10px 12px;
+                border: 2px solid #e6e9ee;
+                border-radius: 8px;
+                font-family: inherit;
+                font-size: 0.9rem;
+              "
+            />
+          </div>
+          <div class="form-group" style="display: flex; flex-direction: column">
+            <label
+              style="
+                font-size: 0.85rem;
+                font-weight: 600;
+                margin-bottom: 0.3rem;
+                color: #1e40af;
+              "
+              >Social Media Handles</label
+            >
+            <input
+              type="text"
+              id="profileSocialMedia"
+              placeholder="e.g., Twitter: @username, LinkedIn: /in/username"
+              style="
+                padding: 10px 12px;
+                border: 2px solid #e6e9ee;
+                border-radius: 8px;
+                font-family: inherit;
+                font-size: 0.9rem;
+              "
+            />
+          </div>
+          <div class="form-group" style="display: flex; flex-direction: column">
+            <label
+              style="
+                font-size: 0.85rem;
+                font-weight: 600;
+                margin-bottom: 0.3rem;
+                color: #1e40af;
+              "
+              >Profile Picture</label
+            >
+            <input
+              type="file"
+              id="profilePicture"
+              accept="image/*"
+              style="
+                padding: 10px 12px;
+                border: 2px solid #e6e9ee;
+                border-radius: 8px;
+                font-family: inherit;
+                font-size: 0.9rem;
+              "
+            />
+          </div>
+          <div
+            class="modal-form-actions"
+            style="display: flex; gap: 1rem; margin-top: 1.5rem"
+          >
+            <button
+              type="button"
+              class="cancel-btn"
+              onclick="closeProfileModal()"
+              style="
+                flex: 1;
+                padding: 12px;
+                border: 2px solid #e6e9ee;
+                background: #f0f4ff;
+                color: #1e40af;
+                border-radius: 8px;
+                font-weight: 600;
+                cursor: pointer;
+                transition: all 0.3s ease;
+              "
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              class="submit-btn"
+              style="
+                flex: 1;
+                padding: 12px;
+                background: linear-gradient(135deg, #3b82f6 0%, #06b6d4 100%);
+                color: white;
+                border: none;
+                border-radius: 8px;
+                font-weight: 600;
+                cursor: pointer;
+                transition: all 0.3s ease;
+              "
+            >
+              Save Profile
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Profile Details Modal -->
+    <div id="profileDetailsModal" class="profile-details-modal">
+      <div class="profile-details-content">
+        <button class="profile-close-icon" onclick="closeProfileDetailsModal()">
+          ×
+        </button>
+        <div class="profile-header-banner">
+          <div class="profile-avatar-large" id="detailsAvatarDisplay">
+            <div class="profile-avatar-large-placeholder">👨‍🎓</div>
+          </div>
+          <h2 class="profile-header-title" id="detailsName">Student Name</h2>
+          <p class="profile-header-subtitle" id="detailsEmail">
+            student@ruet.edu.bd
+          </p>
+        </div>
+
+        <div class="profile-body">
+          <!-- Series and Roll Info -->
+          <div class="profile-section">
+            <div class="profile-section-title">📋 Basic Information</div>
+            <div class="profile-grid">
+              <div class="profile-item">
+                <div class="profile-item-label">Roll Number</div>
+                <div class="profile-item-value" id="detailsRoll">--</div>
+              </div>
+              <div class="profile-item">
+                <div class="profile-item-label">Series</div>
+                <div class="profile-item-value" id="detailsSeries">--</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bio Section -->
+          <div class="profile-section" id="bioSection" style="display: none">
+            <div class="profile-section-title">🎯 About</div>
+            <div class="profile-bio-section" id="bioBio">
+              <p>Not provided</p>
+            </div>
+          </div>
+
+          <!-- School Info -->
+          <div class="profile-section" id="schoolSection" style="display: none">
+            <div class="profile-section-title">🏫 Education Background</div>
+            <div class="profile-grid" id="schoolGrid"></div>
+          </div>
+
+          <!-- Social Media -->
+          <div class="profile-section" id="socialSection" style="display: none">
+            <div class="profile-section-title">🔗 Social Media</div>
+            <div class="profile-bio-section" id="socialBio">
+              <p>Not provided</p>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="profile-actions">
+            <button
+              class="profile-action-btn profile-edit-btn"
+              onclick="openProfileModal()"
+            >
+              ✏️ Edit Profile
+            </button>
+            <button
+              class="profile-action-btn profile-close-btn"
+              onclick="closeProfileDetailsModal()"
+            >
+              Close
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="/studentDashboard.js"></script>
+    <script>
+      function logout() {
+        localStorage.removeItem("token");
+        window.location.href = "/";
+      }
+
+      // Load and display student profile avatar on page load
+      async function loadStudentProfileAvatar() {
+        try {
+          const token = localStorage.getItem("token");
+          const response = await fetch("/auth/student-profile", {
+            headers: { Authorization: `Bearer ${token}` },
+          });
+          const data = await response.json();
+          if (data) {
+            // Update avatar name
+            const nameEl = document.getElementById("avatarName");
+            if (nameEl) {
+              nameEl.textContent = data.studentName || "Student";
+            }
+
+            // Update avatar display
+            const avatarDisplay = document.getElementById("avatarDisplay");
+            if (avatarDisplay && data.profilePicture) {
+              avatarDisplay.innerHTML = `<img src="/uploads/${data.profilePicture}" alt="Profile Picture" />`;
+            }
+          }
+        } catch (error) {
+          console.error("Error loading profile avatar:", error);
+        }
+      }
+
+      function openProfileModal() {
+        const modal = document.getElementById("profileModal");
+        if (modal) modal.style.display = "flex";
+        loadStudentProfileForEdit();
+      }
+
+      function closeProfileModal() {
+        const modal = document.getElementById("profileModal");
+        if (modal) {
+          modal.style.display = "none";
+        }
+        const msg = document.getElementById("profileMessage");
+        if (msg) {
+          msg.textContent = "";
+          msg.style.display = "none";
+          msg.className = "modal-message";
+        }
+        document.getElementById("studentProfileForm").reset();
+      }
+
+      // Open profile details modal
+      function openProfileDetailsModal() {
+        loadProfileDetails();
+        const modal = document.getElementById("profileDetailsModal");
+        if (modal) modal.classList.add("show");
+      }
+
+      function closeProfileDetailsModal() {
+        const modal = document.getElementById("profileDetailsModal");
+        if (modal) modal.classList.remove("show");
+      }
+
+      // Load profile details
+      async function loadProfileDetails() {
+        try {
+          const token = localStorage.getItem("token");
+          const response = await fetch("/auth/student-profile", {
+            headers: { Authorization: `Bearer ${token}` },
+          });
+          const data = await response.json();
+          if (data) {
+            // Update avatar and name
+            document.getElementById("detailsName").textContent =
+              data.studentName || "Student";
+            document.getElementById("detailsEmail").textContent =
+              data.email || "student@ruet.edu.bd";
+            document.getElementById("detailsRoll").textContent =
+              data.rollNumber || "--";
+            document.getElementById("detailsSeries").textContent =
+              data.series || "--";
+
+            const detailsAvatarDisplay = document.getElementById(
+              "detailsAvatarDisplay"
+            );
+            if (data.profilePicture) {
+              detailsAvatarDisplay.innerHTML = `<img src="/uploads/${data.profilePicture}" alt="Profile Picture" />`;
+            }
+
+            // Bio
+            if (data.bio) {
+              document.getElementById("bioSection").style.display = "block";
+              document.getElementById(
+                "bioBio"
+              ).innerHTML = `<p>${data.bio}</p>`;
+            } else {
+              document.getElementById("bioSection").style.display = "none";
+            }
+
+            // Education Background
+            if (data.schoolName || data.collegeName) {
+              document.getElementById("schoolSection").style.display = "block";
+              const schoolHTML = [];
+              if (data.schoolName) {
+                schoolHTML.push(
+                  `<div class="profile-item"><div class="profile-item-label">School</div><div class="profile-item-value">${data.schoolName}</div></div>`
+                );
+              }
+              if (data.collegeName) {
+                schoolHTML.push(
+                  `<div class="profile-item"><div class="profile-item-label">College</div><div class="profile-item-value">${data.collegeName}</div></div>`
+                );
+              }
+              document.getElementById("schoolGrid").innerHTML =
+                schoolHTML.join("");
+            } else {
+              document.getElementById("schoolSection").style.display = "none";
+            }
+
+            // Social Media
+            if (data.socialMedia && typeof data.socialMedia === "object") {
+              const socialLinks = [];
+              if (data.socialMedia.twitter) socialLinks.push(`Twitter: ${data.socialMedia.twitter}`);
+              if (data.socialMedia.linkedin) socialLinks.push(`LinkedIn: ${data.socialMedia.linkedin}`);
+              if (data.socialMedia.instagram) socialLinks.push(`Instagram: ${data.socialMedia.instagram}`);
+              if (data.socialMedia.facebook) socialLinks.push(`Facebook: ${data.socialMedia.facebook}`);
+              
+              if (socialLinks.length > 0) {
+                document.getElementById("socialSection").style.display = "block";
+                document.getElementById("socialBio").innerHTML = `<p>${socialLinks.join("<br>")}</p>`;
+              } else {
+                document.getElementById("socialSection").style.display = "none";
+              }
+            } else if (data.socialMedia && typeof data.socialMedia === "string" && data.socialMedia.trim()) {
+              document.getElementById("socialSection").style.display = "block";
+              document.getElementById("socialBio").innerHTML = `<p>${data.socialMedia}</p>`;
+            } else {
+              document.getElementById("socialSection").style.display = "none";
+            }
+          }
+        } catch (error) {
+          console.error("Error loading profile details:", error);
+        }
+      }
+
+      // Close modal when clicking outside
+      document.addEventListener("click", (e) => {
+        const modal = document.getElementById("profileModal");
+        if (e.target === modal) {
+          closeProfileModal();
+        }
+        const detailsModal = document.getElementById("profileDetailsModal");
+        if (e.target === detailsModal) {
+          closeProfileDetailsModal();
+        }
+      });
+
+      // Load student profile data for editing
+      async function loadStudentProfileForEdit() {
+        try {
+          const token = localStorage.getItem("token");
+          const response = await fetch("/auth/student-profile", {
+            headers: { Authorization: `Bearer ${token}` },
+          });
+          const data = await response.json();
+          if (data) {
+            document.getElementById("profileBio").value = data.bio || "";
+            document.getElementById("profileSchoolName").value =
+              data.schoolName || "";
+            document.getElementById("profileCollegeName").value =
+              data.collegeName || "";
+            
+            // Handle social media - convert object to string format
+            let socialMediaValue = "";
+            if (typeof data.socialMedia === "object" && data.socialMedia) {
+              const links = [];
+              if (data.socialMedia.twitter) links.push(`Twitter: ${data.socialMedia.twitter}`);
+              if (data.socialMedia.linkedin) links.push(`LinkedIn: ${data.socialMedia.linkedin}`);
+              if (data.socialMedia.instagram) links.push(`Instagram: ${data.socialMedia.instagram}`);
+              if (data.socialMedia.facebook) links.push(`Facebook: ${data.socialMedia.facebook}`);
+              socialMediaValue = links.join(", ");
+            } else if (typeof data.socialMedia === "string") {
+              socialMediaValue = data.socialMedia;
+            }
+            document.getElementById("profileSocialMedia").value = socialMediaValue;
+          }
+        } catch (error) {
+          console.error("Error loading profile:", error);
+        }
+      }
+
+      // Handle profile form submission
+      document
+        .getElementById("studentProfileForm")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const msg = document.getElementById("profileMessage");
+          msg.style.display = "block";
+          msg.className = "modal-message";
+          msg.textContent = "Saving profile...";
+
+          try {
+            const formData = new FormData();
+            formData.append("bio", document.getElementById("profileBio").value);
+            formData.append(
+              "schoolName",
+              document.getElementById("profileSchoolName").value
+            );
+            formData.append(
+              "collegeName",
+              document.getElementById("profileCollegeName").value
+            );
+            formData.append(
+              "socialMedia",
+              document.getElementById("profileSocialMedia").value
+            );
+
+            const fileInput = document.getElementById("profilePicture");
+            if (fileInput.files.length > 0) {
+              formData.append("profilePicture", fileInput.files[0]);
+            }
+
+            const token = localStorage.getItem("token");
+            const response = await fetch("/auth/updateStudentProfile", {
+              method: "POST",
+              headers: { Authorization: `Bearer ${token}` },
+              body: formData,
+            });
+
+            const data = await response.json();
+            if (response.ok) {
+              msg.className = "modal-message";
+              msg.textContent = "✅ Profile updated successfully!";
+              msg.style.background =
+                "linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%)";
+              msg.style.color = "#15803d";
+              msg.style.borderLeft = "4px solid #0a8a45";
+              // Reload avatar
+              loadStudentProfileAvatar();
+              setTimeout(() => {
+                closeProfileModal();
+              }, 2000);
+            } else {
+              msg.className = "modal-message";
+              msg.textContent = `❌ ${
+                data.error || "Failed to update profile"
+              }`;
+              msg.style.background =
+                "linear-gradient(135deg, #fee2e2 0%, #fecaca 100%)";
+              msg.style.color = "#be123c";
+              msg.style.borderLeft = "4px solid #e02424";
+            }
+          } catch (error) {
+            msg.className = "modal-message";
+            msg.textContent = `❌ Error: ${error.message}`;
+            msg.style.background =
+              "linear-gradient(135deg, #fee2e2 0%, #fecaca 100%)";
+            msg.style.color = "#be123c";
+            msg.style.borderLeft = "4px solid #e02424";
+          }
+        });
+
+      document.addEventListener("DOMContentLoaded", () => {
+        const token = localStorage.getItem("token");
+        if (!token) {
+          window.location.href = "/";
+        }
+        loadStudentProfileAvatar();
+      });
+    </script>
+  </body>
+</html>

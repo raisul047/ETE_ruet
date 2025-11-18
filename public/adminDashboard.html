@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard - RUET ETE</title>
+    <link rel="stylesheet" href="/style.css" />
+    <style>
+      .dashboard-section {
+        margin-bottom: 2rem;
+        padding: 2rem;
+      }
+
+      .section-title {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+        font-size: 1.3rem;
+        color: #1e40af;
+        font-weight: 700;
+      }
+
+      .section-title::before {
+        content: "";
+        width: 4px;
+        height: 24px;
+        background: linear-gradient(135deg, #1e40af, #f59e0b);
+        border-radius: 2px;
+      }
+
+      .assignments-list {
+        margin-top: 1.5rem;
+      }
+
+      .assignment-item {
+        background: linear-gradient(135deg, #f8f9ff 0%, #f0f4ff 100%);
+        padding: 1.5rem;
+        border-radius: 10px;
+        margin-bottom: 1rem;
+        border-left: 4px solid #3b82f6;
+        transition: all 0.3s ease;
+      }
+
+      .assignment-item:hover {
+        box-shadow: var(--shadow-md);
+        transform: translateX(4px);
+      }
+
+      .form-group {
+        margin-bottom: 1.5rem;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        color: #1e40af;
+        font-weight: 600;
+      }
+
+      .form-group input[type="text"],
+      .form-group input[type="email"],
+      .form-group input[type="password"],
+      .form-group input[type="number"],
+      .form-group select,
+      .form-group textarea {
+        width: 100%;
+        padding: 12px;
+        border: 2px solid #e6e9ee;
+        border-radius: 8px;
+        font-family: inherit;
+        font-size: 0.95rem;
+        transition: all 0.3s ease;
+      }
+
+      .form-group input:focus,
+      .form-group select:focus,
+      .form-group textarea:focus {
+        outline: none;
+        border-color: #3b82f6;
+        box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.1);
+      }
+
+      .form-group textarea {
+        min-height: 100px;
+        resize: vertical;
+      }
+
+      .success-message {
+        background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
+        color: #15803d;
+        padding: 1rem;
+        border-radius: 8px;
+        margin: 1rem 0;
+        border-left: 4px solid #0a8a45;
+      }
+
+      .error-message {
+        background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+        color: #be123c;
+        padding: 1rem;
+        border-radius: 8px;
+        margin: 1rem 0;
+        border-left: 4px solid #e02424;
+      }
+
+      /* Routine Grid Styles */
+      .routine-grid-section {
+        margin-bottom: 2rem;
+        padding: 2rem;
+      }
+
+      .routine-grid-container {
+        overflow-x: auto;
+        background: white;
+        border-radius: 12px;
+        box-shadow: var(--shadow-md);
+        padding: 1.5rem;
+      }
+
+      .routine-grid {
+        border-collapse: collapse;
+        width: 100%;
+        min-width: 1200px;
+      }
+
+      .routine-grid th,
+      .routine-grid td {
+        border: 1px solid #e5e7eb;
+        padding: 12px 8px;
+        text-align: center;
+        font-size: 0.85rem;
+      }
+
+      .routine-grid th {
+        background: linear-gradient(135deg, #1e40af 0%, #2563eb 100%);
+        color: white;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        padding: 15px 8px;
+      }
+
+      .routine-grid tr:nth-child(even) {
+        background: #f9fafb;
+      }
+
+      .routine-grid tr:hover {
+        background: #f3f4f6;
+      }
+
+      .routine-grid .series-label {
+        background: linear-gradient(135deg, #f59e0b 0%, #f97316 100%);
+        color: white;
+        font-weight: 600;
+        writing-mode: vertical-rl;
+        transform: rotate(180deg);
+        padding: 20px 8px;
+      }
+
+      .routine-grid .day-label {
+        background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+        color: white;
+        font-weight: 600;
+        text-transform: capitalize;
+      }
+
+      .routine-grid .class-cell {
+        background: white;
+        font-size: 0.8rem;
+        line-height: 1.4;
+        padding: 8px 6px;
+      }
+
+      .routine-grid .class-cell .class-code {
+        font-weight: 700;
+        color: #1e40af;
+      }
+
+      .routine-grid .class-cell .class-name {
+        color: #4b5563;
+        font-size: 0.75rem;
+        display: block;
+        margin: 2px 0;
+      }
+
+      .routine-grid .class-cell .class-teacher {
+        color: #7c3aed;
+        font-size: 0.7rem;
+        font-style: italic;
+      }
+
+      .routine-grid .break-cell {
+        background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+        font-weight: 600;
+        color: #92400e;
+        text-transform: uppercase;
+        font-size: 0.75rem;
+      }
+
+      .routine-grid .empty-cell {
+        background: #f5f5f5;
+        color: #9ca3af;
+      }
+
+      .period-legend {
+        margin-top: 1.5rem;
+        padding: 1rem;
+        background: #f0f9ff;
+        border-left: 4px solid #0284c7;
+        border-radius: 8px;
+        font-size: 0.85rem;
+      }
+
+      .period-legend-title {
+        font-weight: 700;
+        color: #1e40af;
+        margin-bottom: 0.5rem;
+      }
+
+      .period-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 1rem;
+      }
+
+      .period-item {
+        color: #475569;
+      }
+
+      .period-item strong {
+        color: #1e40af;
+      }
+
+      /* Modal Styles */
+      .modal {
+        display: none;
+        position: fixed;
+        z-index: 2000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5);
+        animation: fadeIn 0.3s ease-in;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      .modal.show {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .modal-content {
+        background: white;
+        padding: 2.5rem;
+        border-radius: 15px;
+        width: 90%;
+        max-width: 500px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        animation: slideUp 0.3s ease-out;
+        max-height: 90vh;
+        overflow-y: auto;
+      }
+
+      @keyframes slideUp {
+        from {
+          transform: translateY(30px);
+          opacity: 0;
+        }
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+
+      .modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.5rem;
+        border-bottom: 2px solid #f0f4ff;
+        padding-bottom: 1rem;
+      }
+
+      .modal-header h2 {
+        margin: 0;
+        font-size: 1.5rem;
+        color: #1e40af;
+      }
+
+      .modal-header .close-btn {
+        background: none;
+        border: none;
+        font-size: 1.5rem;
+        cursor: pointer;
+        color: #999;
+        transition: color 0.2s;
+      }
+
+      .modal-header .close-btn:hover {
+        color: #333;
+      }
+
+      .modal-form {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .modal-form .form-group {
+        display: flex;
+        flex-direction: column;
+        margin-bottom: 0;
+      }
+
+      .modal-form .form-group label {
+        font-size: 0.85rem;
+        font-weight: 600;
+        margin-bottom: 0.3rem;
+        color: #1e40af;
+      }
+
+      .modal-form .form-group input,
+      .modal-form .form-group select {
+        padding: 10px 12px;
+        border: 2px solid #e6e9ee;
+        border-radius: 8px;
+        font-family: inherit;
+        font-size: 0.9rem;
+        transition: all 0.3s ease;
+      }
+
+      .modal-form .form-group input:focus,
+      .modal-form .form-group select:focus {
+        outline: none;
+        border-color: #3b82f6;
+        box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.1);
+      }
+
+      .modal-form-actions {
+        display: flex;
+        gap: 1rem;
+        margin-top: 1.5rem;
+      }
+
+      .modal-form-actions button {
+        flex: 1;
+        padding: 12px;
+        border: none;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-size: 0.95rem;
+      }
+
+      .modal-form-actions .submit-btn {
+        background: linear-gradient(135deg, #1e40af 0%, #2563eb 100%);
+        color: white;
+      }
+
+      .modal-form-actions .submit-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(30, 64, 175, 0.3);
+      }
+
+      .modal-form-actions .cancel-btn {
+        background: #f0f4ff;
+        color: #1e40af;
+        border: 2px solid #e6e9ee;
+      }
+
+      .modal-form-actions .cancel-btn:hover {
+        background: #e6e9ee;
+      }
+
+      .modal-message {
+        padding: 1rem;
+        border-radius: 8px;
+        margin-bottom: 1rem;
+        display: none;
+        font-weight: 500;
+      }
+
+      .modal-message.success {
+        display: block;
+        background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
+        color: #15803d;
+        border-left: 4px solid #0a8a45;
+      }
+
+      .modal-message.error {
+        display: block;
+        background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+        color: #be123c;
+        border-left: 4px solid #e02424;
+      }
+
+      .modal-form-required {
+        color: #ef4444;
+        font-size: 0.8rem;
+        margin-top: 0.3rem;
+        font-weight: 500;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="header-content">
+        <div class="logo-section">
+          <div class="logo-img">RUET</div>
+          <div class="header-text">
+            <h1>Admin Dashboard</h1>
+            <p>Electronics and Telecommunication Engineering</p>
+          </div>
+        </div>
+        <div class="user-info">
+          <div class="user-role">Admin</div>
+          <button class="logout-btn" onclick="logout()">Logout</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="container">
+      <div class="dashboard-grid">
+        <div>
+          <!-- User Management Section -->
+          <div class="dashboard-section">
+            <div class="section-title">👥 User Management</div>
+            <div class="inline-actions">
+              <button id="showCreateTeacherModal">Create Teacher</button>
+              <button id="showCreateStudentModal">Create Student</button>
+              <button onclick="window.location.href='/createAdmin.html'">
+                Create Admin
+              </button>
+            </div>
+          </div>
+
+          <!-- Series Management Section -->
+          <div class="dashboard-section">
+            <div class="section-title">📅 Series Management</div>
+            <form id="seriesForm" class="form-grid">
+              <input
+                type="number"
+                id="seriesYear"
+                placeholder="Add New Series (e.g., 21, 22, 23)"
+                min="0"
+                required
+                class="full-width"
+              />
+              <button type="submit">Add Series</button>
+            </form>
+            <div id="seriesMessage" class="message"></div>
+            <div
+              id="seriesList"
+              style="
+                display: flex;
+                gap: 10px;
+                flex-wrap: wrap;
+                margin-top: 15px;
+              "
+            ></div>
+          </div>
+
+          <!-- Class Routine Section -->
+          <div class="routine-grid-section">
+            <div class="section-title">
+              📅 Weekly Class Routine - All Series
+            </div>
+            <div
+              id="routineLoading"
+              style="text-align: center; padding: 2rem; color: #666"
+            >
+              Loading routine data...
+            </div>
+            <div
+              id="routineError"
+              style="display: none"
+              class="error-message"
+            ></div>
+            <div id="routineContainer" style="display: none">
+              <div class="routine-grid-container">
+                <table class="routine-grid" id="routineGridTable"></table>
+              </div>
+              <div class="period-legend">
+                <div class="period-legend-title">📚 Period Schedule:</div>
+                <div class="period-list">
+                  <div class="period-item">
+                    <strong>1st:</strong> 8:00 - 8:50
+                  </div>
+                  <div class="period-item">
+                    <strong>2nd:</strong> 8:50 - 9:40
+                  </div>
+                  <div class="period-item">
+                    <strong>3rd:</strong> 9:40 - 10:30
+                  </div>
+                  <div class="period-item">
+                    <strong>Break:</strong> 10:30 - 10:50
+                  </div>
+                  <div class="period-item">
+                    <strong>4th:</strong> 10:50 - 11:40
+                  </div>
+                  <div class="period-item">
+                    <strong>5th:</strong> 11:40 - 12:30
+                  </div>
+                  <div class="period-item">
+                    <strong>6th:</strong> 12:30 - 1:20
+                  </div>
+                  <div class="period-item">
+                    <strong>P&LB:</strong> 1:20 - 2:50
+                  </div>
+                  <div class="period-item">
+                    <strong>7th:</strong> 2:50 - 3:20
+                  </div>
+                  <div class="period-item">
+                    <strong>8th:</strong> 3:20 - 4:10
+                  </div>
+                  <div class="period-item">
+                    <strong>9th:</strong> 4:10 - 5:00
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="assignments-panel">
+          <!-- Course Assignment Section -->
+          <div class="dashboard-section">
+            <div class="section-title">🎯 Course Assignment</div>
+            <form id="assignmentForm" class="form-grid">
+              <select id="teacher" required class="full-width">
+                <option value="">Select Teacher</option>
+              </select>
+              <div style="position: relative">
+                <input
+                  type="text"
+                  id="courseSearch"
+                  placeholder="Search Courses (e.g., ETE, ETE21, ETE1110)"
+                  class="full-width"
+                  required
+                  style="
+                    padding: 12px;
+                    border: 2px solid #e6e9ee;
+                    border-radius: 8px;
+                    font-family: inherit;
+                    font-size: 0.95rem;
+                  "
+                />
+                <div
+                  id="courseDropdown"
+                  style="
+                    display: none;
+                    position: absolute;
+                    top: 100%;
+                    left: 0;
+                    right: 0;
+                    background: white;
+                    border: 1px solid #e6e9ee;
+                    border-top: none;
+                    border-radius: 0 0 8px 8px;
+                    max-height: 300px;
+                    overflow-y: auto;
+                    z-index: 1000;
+                    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+                  "
+                ></div>
+              </div>
+              <input type="hidden" id="course" required />
+              <input
+                type="number"
+                id="assignSemester"
+                placeholder="Semester"
+                min="1"
+                max="8"
+                required
+              />
+              <input
+                type="number"
+                id="assignSeries"
+                placeholder="Series"
+                required
+              />
+              <input
+                type="text"
+                id="academicYear"
+                placeholder="Academic Year (e.g., 2025-26)"
+                required
+              />
+              <button type="submit">Assign Course</button>
+            </form>
+            <div id="assignmentMessage" class="message"></div>
+          </div>
+
+          <div class="dashboard-section">
+            <h3>📋 Current Assignments</h3>
+            <div id="assignmentsList" class="assignments-list"></div>
+          </div>
+          <!-- Notice Posting Section -->
+          <div class="dashboard-section">
+            <div class="section-title">📢 Share Notice</div>
+            <form
+              id="noticeForm"
+              class="form-grid"
+              enctype="multipart/form-data"
+            >
+              <input
+                type="text"
+                id="noticeTitle"
+                placeholder="Notice Title"
+                required
+                class="full-width"
+              />
+              <textarea
+                id="noticeDescription"
+                placeholder="Notice Description"
+                required
+                class="full-width"
+                style="min-height: 100px"
+              ></textarea>
+
+              <div class="form-group">
+                <label>Series</label>
+                <select id="noticeSeries" required class="full-width">
+                  <option value="">Select Series</option>
+                  <option value="global">📢 Global (All Series)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label>Course (Optional)</label>
+                <div style="position: relative">
+                  <input
+                    type="text"
+                    id="noticeCoursesearch"
+                    placeholder="Search Courses..."
+                    class="full-width"
+                    style="
+                      padding: 12px;
+                      border: 2px solid #e6e9ee;
+                      border-radius: 8px;
+                      font-family: inherit;
+                      font-size: 0.95rem;
+                    "
+                  />
+                  <div
+                    id="noticeCourseDropdown"
+                    style="
+                      display: none;
+                      position: absolute;
+                      top: 100%;
+                      left: 0;
+                      right: 0;
+                      background: white;
+                      border: 1px solid #e6e9ee;
+                      border-top: none;
+                      border-radius: 0 0 8px 8px;
+                      max-height: 250px;
+                      overflow-y: auto;
+                      z-index: 1000;
+                      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+                    "
+                  ></div>
+                </div>
+                <input type="hidden" id="noticeCourse" />
+              </div>
+
+              <div class="form-group">
+                <label>Attach File</label>
+                <input
+                  type="file"
+                  id="noticeFile"
+                  accept=".jpg,.jpeg,.png,.pdf,.zip,.doc,.docx,.pptx,.txt"
+                  class="full-width"
+                />
+                <small style="color: #666; margin-top: 5px; display: block">
+                  Supported: Image, PDF, Word, PowerPoint, ZIP (Max 10MB)
+                </small>
+              </div>
+
+              <button
+                type="submit"
+                class="full-width"
+                style="
+                  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                  color: white;
+                  padding: 12px;
+                  border: none;
+                  border-radius: 8px;
+                  cursor: pointer;
+                  font-weight: 600;
+                  font-size: 0.95rem;
+                "
+              >
+                Post Notice
+              </button>
+            </form>
+            <div id="noticeMessage" class="message"></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- Teacher Creation Modal -->
+    <div id="createTeacherModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>👨‍🏫 Create Teacher Account</h2>
+          <button class="close-btn" onclick="closeModal('createTeacherModal')">
+            ×
+          </button>
+        </div>
+        <div id="teacherModalMessage" class="modal-message"></div>
+        <form id="createTeacherModalForm" class="modal-form">
+          <div class="form-group">
+            <label for="modalTeacherName">Full Name *</label>
+            <input
+              type="text"
+              id="modalTeacherName"
+              placeholder="Enter teacher's full name"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="modalTeacherDesignation">Designation *</label>
+            <input
+              type="text"
+              id="modalTeacherDesignation"
+              placeholder="e.g., Lecturer, Professor, Assistant Professor"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="modalTeacherId">Teacher ID *</label>
+            <input
+              type="text"
+              id="modalTeacherId"
+              placeholder="e.g., T001"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="modalTeacherMobile">Mobile Number *</label>
+            <input
+              type="text"
+              id="modalTeacherMobile"
+              placeholder="e.g., 01700000000"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="modalTeacherEmail">Email *</label>
+            <input
+              type="email"
+              id="modalTeacherEmail"
+              placeholder="teacher@example.com"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="modalTeacherPassword">Password *</label>
+            <input
+              type="password"
+              id="modalTeacherPassword"
+              placeholder="Enter a strong password"
+              required
+            />
+          </div>
+          <div class="modal-form-actions">
+            <button
+              type="button"
+              class="cancel-btn"
+              onclick="closeModal('createTeacherModal')"
+            >
+              Cancel
+            </button>
+            <button type="submit" class="submit-btn">Create Teacher</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Student Creation Modal -->
+    <div id="createStudentModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>👨‍🎓 Create Student Account</h2>
+          <button class="close-btn" onclick="closeModal('createStudentModal')">
+            ×
+          </button>
+        </div>
+        <div id="studentModalMessage" class="modal-message"></div>
+        <form id="createStudentModalForm" class="modal-form">
+          <div class="form-group">
+            <label for="modalStudentName">Full Name *</label>
+            <input
+              type="text"
+              id="modalStudentName"
+              placeholder="Enter student's full name"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="modalStudentRoll">Roll Number *</label>
+            <input
+              type="text"
+              id="modalStudentRoll"
+              placeholder="e.g., 1904001"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="modalStudentSeries">Series *</label>
+            <select id="modalStudentSeries" required>
+              <option value="">Select Series</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="modalStudentDepartment">Department *</label>
+            <input
+              type="text"
+              id="modalStudentDepartment"
+              placeholder="e.g., ETE, CSE, ME"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="modalStudentEmail">Email *</label>
+            <input
+              type="email"
+              id="modalStudentEmail"
+              placeholder="student@example.com"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="modalStudentPassword">Password *</label>
+            <input
+              type="password"
+              id="modalStudentPassword"
+              placeholder="Enter a strong password"
+              required
+            />
+          </div>
+          <div class="modal-form-actions">
+            <button
+              type="button"
+              class="cancel-btn"
+              onclick="closeModal('createStudentModal')"
+            >
+              Cancel
+            </button>
+            <button type="submit" class="submit-btn">Create Student</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="/routineDisplay.js"></script>
+    <script src="/adminDashboard.js"></script>
+    <script>
+      function logout() {
+        localStorage.removeItem("token");
+        window.location.href = "/";
+      }
+    </script>
+  </body>
+</html>

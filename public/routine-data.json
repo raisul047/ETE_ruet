@@ -1,0 +1,736 @@
+[
+  {
+    "series": 20,
+    "day": "Saturday",
+    "classes": []
+  },
+  {
+    "series": 20,
+    "day": "Sunday",
+    "classes": []
+  },
+  {
+    "series": 20,
+    "day": "Monday",
+    "classes": []
+  },
+  {
+    "series": 20,
+    "day": "Tuesday",
+    "classes": []
+  },
+  {
+    "series": 20,
+    "day": "Wednesday",
+    "classes": []
+  },
+  {
+    "series": 21,
+    "day": "Saturday",
+    "classes": [
+      {
+        "periodStart": 1,
+        "periodEnd": 1,
+        "courseCode": "ETE 3211",
+        "courseName": "R 301",
+        "teachers": [{ "initial": "MKH", "fullName": "Dr. Md. Kamal Hossain" }],
+        "room": "301",
+        "type": "Theory"
+      },
+      {
+        "periodStart": 2,
+        "periodEnd": 2,
+        "courseCode": "ETE 3215",
+        "courseName": "R 301",
+        "teachers": [{ "initial": "AM", "fullName": "Md. Aslam Mollah" }],
+        "room": "301",
+        "type": "Theory"
+      },
+      {
+        "periodStart": 5,
+        "periodEnd": 7,
+        "courseCode": "ETE 3214",
+        "courseName": "Antenna & Propagation Lab",
+        "teachers": [{ "initial": "MKH", "fullName": "Dr. Md. Kamal Hossain" }],
+        "room": "Lab",
+        "type": "Lab"
+      }
+    ]
+  },
+  {
+    "series": 21,
+    "day": "Sunday",
+    "classes": [
+      {
+        "periodStart": 1,
+        "periodEnd": 3,
+        "courseCode": "ETE 3218",
+        "courseName": "Seminar",
+        "teachers": [{ "initial": "ALL", "fullName": "All Teachers" }],
+        "room": "Various",
+        "type": "Seminar"
+      },
+      {
+        "periodStart": 4,
+        "periodEnd": 4,
+        "courseCode": "ETE 3213",
+        "courseName": "R 301",
+        "teachers": [{ "initial": "MFS", "fullName": "Dr. Mst. Fatema Samad" }],
+        "room": "301",
+        "type": "Theory"
+      },
+      {
+        "periodStart": 5,
+        "periodEnd": 5,
+        "courseCode": "ETE 3217",
+        "courseName": "R 301",
+        "teachers": [{ "initial": "ST", "fullName": "Sharaf Tasnim" }],
+        "room": "301",
+        "type": "Theory"
+      },
+      {
+        "periodStart": 6,
+        "periodEnd": 6,
+        "courseCode": "ETE 32****",
+        "courseName": "R 301/302",
+        "teachers": [{ "initial": "NIN/RTM", "fullName": "NIN/RTM" }],
+        "room": "301/302",
+        "type": "Theory"
+      },
+      {
+        "periodStart": 7,
+        "periodEnd": 9,
+        "courseCode": "ETE 3212",
+        "courseName": "Antenna & Propagation Lab",
+        "teachers": [{ "initial": "AM", "fullName": "Md. Aslam Mollah" }],
+        "room": "Lab",
+        "type": "Lab"
+      }
+    ]
+  },
+  {
+    "series": 21,
+    "day": "Monday",
+    "classes": [
+      {
+        "periodStart": 1,
+        "periodEnd": 1,
+        "courseCode": "ETE 3211",
+        "courseName": "R 301",
+        "teachers": [{ "initial": "AM", "fullName": "Md. Aslam Mollah" }],
+        "room": "301",
+        "type": "Theory"
+      },
+      {
+        "periodStart": 2,
+        "periodEnd": 2,
+        "courseCode": "ETE 3215",
+        "courseName": "R 301",
+        "teachers": [{ "initial": "MKH", "fullName": "Dr. Md. Kamal Hossain" }],
+        "room": "301",
+        "type": "Theory"
+      },
+      {
+        "periodStart": 3,
+        "periodEnd": 3,
+        "courseCode": "ETE 3213",
+        "courseName": "R 301",
+        "teachers": [{ "initial": "MFS", "fullName": "Dr. Mst. Fatema Samad" }],
+        "room": "301",
+        "type": "Theory"
+      },
+      {
+        "periodStart": 4,
+        "periodEnd": 6,
+        "courseCode": "ETE 3216",
+        "courseName": "DSP Lab",
+        "teachers": [{ "initial": "MKH", "fullName": "Dr. Md. Kamal Hossain" }],
+        "room": "Lab",
+        "type": "Lab"
+      }
+    ]
+  },
+  {
+    "series": 21,
+    "day": "Tuesday",
+    "classes": [
+      {
+        "periodStart": 1,
+        "periodEnd": 1,
+        "courseCode": "ETE 3217",
+        "courseName": "R 301/302",
+        "teachers": [{ "initial": "NIN/RTM", "fullName": "NIN/RTM" }],
+        "room": "301/302",
+        "type": "Theory"
+      },
+      {
+        "periodStart": 2,
+        "periodEnd": 2,
+        "courseCode": "ETE 3215",
+        "courseName": "R 301",
+        "teachers": [{ "initial": "MKH", "fullName": "Dr. Md. Kamal Hossain" }],
+        "room": "301",
+        "type": "Theory"
+      },
+      {
+        "periodStart": 3,
+        "periodEnd": 3,
+        "courseCode": "ETE 3211",
+        "courseName": "R 301",
+        "teachers": [{ "initial": "AM", "fullName": "Md. Aslam Mollah" }],
+        "room": "301",
+        "type": "Theory"
+      },
+      {
+        "periodStart": 4,
+        "periodEnd": 6,
+        "courseCode": "ETE 3200",
+        "courseName": "Project Design & Development II",
+        "teachers": [{ "initial": "ALL", "fullName": "All Teachers" }],
+        "room": "Various",
+        "type": "Project"
+      }
+    ]
+  },
+  {
+    "series": 21,
+    "day": "Wednesday",
+    "classes": [
+      {
+        "periodStart": 3,
+        "periodEnd": 3,
+        "courseCode": "ETE 3217",
+        "courseName": "R 304",
+        "teachers": [{ "initial": "ST", "fullName": "Sharaf Tasnim" }],
+        "room": "304",
+        "type": "Theory"
+      },
+      {
+        "periodStart": 4,
+        "periodEnd": 4,
+        "courseCode": "ETE 3211",
+        "courseName": "R 301",
+        "teachers": [{ "initial": "MFS", "fullName": "Dr. Mst. Fatema Samad" }],
+        "room": "301",
+        "type": "Theory"
+      },
+      {
+        "periodStart": 5,
+        "periodEnd": 5,
+        "courseCode": "ETE 3213",
+        "courseName": "R 301",
+        "teachers": [{ "initial": "AM", "fullName": "Md. Aslam Mollah" }],
+        "room": "301",
+        "type": "Theory"
+      },
+      {
+        "periodStart": 6,
+        "periodEnd": 6,
+        "courseCode": "ETE 32****",
+        "courseName": "R 301/302",
+        "teachers": [{ "initial": "NIN/RTM", "fullName": "NIN/RTM" }],
+        "room": "301/302",
+        "type": "Theory"
+      },
+      {
+        "periodStart": 8,
+        "periodEnd": 9,
+        "courseCode": "ETE 32****",
+        "courseName": "Electronics Lab / DSP Lab",
+        "teachers": [{ "initial": "NIN/RTM", "fullName": "NIN/RTM" }],
+        "room": "Lab",
+        "type": "Lab"
+      }
+    ]
+  },
+  {
+    "series": 22,
+    "day": "Saturday",
+    "classes": []
+  },
+  {
+    "series": 22,
+    "day": "Sunday",
+    "classes": []
+  },
+  {
+    "series": 22,
+    "day": "Monday",
+    "classes": []
+  },
+  {
+    "series": 22,
+    "day": "Tuesday",
+    "classes": []
+  },
+  {
+    "series": 22,
+    "day": "Wednesday",
+    "classes": []
+  },
+  {
+    "series": 23,
+    "day": "Saturday",
+    "classes": [
+      {
+        "periodStart": 1,
+        "periodEnd": 1,
+        "courseCode": "ETE 2115",
+        "courseName": "R 303",
+        "teachers": [{ "initial": "NIN", "fullName": "NIN" }],
+        "room": "303",
+        "type": "Theory"
+      },
+      {
+        "periodStart": 2,
+        "periodEnd": 2,
+        "courseCode": "CSE 2153",
+        "courseName": "R 303",
+        "teachers": [{ "initial": "RKH", "fullName": "RKH" }],
+        "room": "303",
+        "type": "Theory"
+      },
+      {
+        "periodStart": 3,
+        "periodEnd": 3,
+        "courseCode": "ETE 2113",
+        "courseName": "R 303",
+        "teachers": [{ "initial": "MKH", "fullName": "Dr. Md. Kamal Hossain" }],
+        "room": "303",
+        "type": "Theory"
+      },
+      {
+        "periodStart": 4,
+        "periodEnd": 6,
+        "courseCode": "ETE 2112",
+        "courseName": "Electronics Lab (1st)",
+        "teachers": [{ "initial": "HS", "fullName": "HS" }],
+        "room": "Lab",
+        "type": "Lab"
+      },
+      {
+        "periodStart": 7,
+        "periodEnd": 9,
+        "courseCode": "ETE 2114",
+        "courseName": "Communication Lab (2nd)",
+        "teachers": [{ "initial": "MKH", "fullName": "Dr. Md. Kamal Hossain" }],
+        "room": "Lab",
+        "type": "Lab"
+      }
+    ]
+  },
+  {
+    "series": 23,
+    "day": "Sunday",
+    "classes": [
+      {
+        "periodStart": 1,
+        "periodEnd": 3,
+        "courseCode": "ETE 2114",
+        "courseName": "Communication Lab (1st)",
+        "teachers": [{ "initial": "MKH", "fullName": "Dr. Md. Kamal Hossain" }],
+        "room": "Lab",
+        "type": "Lab"
+      },
+      {
+        "periodStart": 4,
+        "periodEnd": 4,
+        "courseCode": "ETE 2115",
+        "courseName": "R 303",
+        "teachers": [{ "initial": "NIN", "fullName": "NIN" }],
+        "room": "303",
+        "type": "Theory"
+      },
+      {
+        "periodStart": 5,
+        "periodEnd": 5,
+        "courseCode": "ETE 2113",
+        "courseName": "R 303",
+        "teachers": [{ "initial": "MKH", "fullName": "Dr. Md. Kamal Hossain" }],
+        "room": "303",
+        "type": "Theory"
+      },
+      {
+        "periodStart": 6,
+        "periodEnd": 6,
+        "courseCode": "Math 2115",
+        "courseName": "R 303",
+        "teachers": [{ "initial": "MSR", "fullName": "MSR" }],
+        "room": "303",
+        "type": "Theory"
+      },
+      {
+        "periodStart": 7,
+        "periodEnd": 9,
+        "courseCode": "ETE 2112",
+        "courseName": "Electronics Lab (2nd)",
+        "teachers": [{ "initial": "HS", "fullName": "HS" }],
+        "room": "Lab",
+        "type": "Lab"
+      }
+    ]
+  },
+  {
+    "series": 23,
+    "day": "Monday",
+    "classes": [
+      {
+        "periodStart": 3,
+        "periodEnd": 3,
+        "courseCode": "ETE 2111",
+        "courseName": "R 303",
+        "teachers": [{ "initial": "HS", "fullName": "HS" }],
+        "room": "303",
+        "type": "Theory"
+      },
+      {
+        "periodStart": 4,
+        "periodEnd": 4,
+        "courseCode": "ETE 2115",
+        "courseName": "R 303",
+        "teachers": [{ "initial": "NIN", "fullName": "NIN" }],
+        "room": "303",
+        "type": "Theory"
+      },
+      {
+        "periodStart": 5,
+        "periodEnd": 5,
+        "courseCode": "Math 2115",
+        "courseName": "R 303",
+        "teachers": [{ "initial": "MSR", "fullName": "MSR" }],
+        "room": "303",
+        "type": "Theory"
+      },
+      {
+        "periodStart": 7,
+        "periodEnd": 9,
+        "courseCode": "ETE 2116",
+        "courseName": "DSP Lab",
+        "teachers": [{ "initial": "NIN", "fullName": "NIN" }],
+        "room": "Lab",
+        "type": "Lab"
+      }
+    ]
+  },
+  {
+    "series": 23,
+    "day": "Tuesday",
+    "classes": [
+      {
+        "periodStart": 1,
+        "periodEnd": 3,
+        "courseCode": "CSE 2154",
+        "courseName": "Computer Lab (2nd)",
+        "teachers": [{ "initial": "RKH", "fullName": "RKH" }],
+        "room": "Lab",
+        "type": "Lab"
+      },
+      {
+        "periodStart": 4,
+        "periodEnd": 4,
+        "courseCode": "ETE 2113",
+        "courseName": "R 303",
+        "teachers": [{ "initial": "MKH", "fullName": "Dr. Md. Kamal Hossain" }],
+        "room": "303",
+        "type": "Theory"
+      },
+      {
+        "periodStart": 5,
+        "periodEnd": 5,
+        "courseCode": "CSE 2153",
+        "courseName": "R 303",
+        "teachers": [{ "initial": "RKH", "fullName": "RKH" }],
+        "room": "303",
+        "type": "Theory"
+      },
+      {
+        "periodStart": 6,
+        "periodEnd": 6,
+        "courseCode": "ETE 2111",
+        "courseName": "R 303",
+        "teachers": [{ "initial": "HS", "fullName": "HS" }],
+        "room": "303",
+        "type": "Theory"
+      },
+      {
+        "periodStart": 7,
+        "periodEnd": 9,
+        "courseCode": "CSE 2110",
+        "courseName": "Computer Lab (1st)",
+        "teachers": [{ "initial": "ST", "fullName": "Sharaf Tasnim" }],
+        "room": "Lab",
+        "type": "Lab"
+      }
+    ]
+  },
+  {
+    "series": 23,
+    "day": "Wednesday",
+    "classes": [
+      {
+        "periodStart": 1,
+        "periodEnd": 1,
+        "courseCode": "Math 2115",
+        "courseName": "R 303",
+        "teachers": [{ "initial": "MHU", "fullName": "MHU" }],
+        "room": "303",
+        "type": "Theory"
+      },
+      {
+        "periodStart": 2,
+        "periodEnd": 2,
+        "courseCode": "ETE 2113",
+        "courseName": "R 303",
+        "teachers": [{ "initial": "RKH", "fullName": "RKH" }],
+        "room": "303",
+        "type": "Theory"
+      },
+      {
+        "periodStart": 3,
+        "periodEnd": 3,
+        "courseCode": "ETE 2111",
+        "courseName": "R 303",
+        "teachers": [{ "initial": "HS", "fullName": "HS" }],
+        "room": "303",
+        "type": "Theory"
+      },
+      {
+        "periodStart": 7,
+        "periodEnd": 9,
+        "courseCode": "CSE 2154/ETE 2120",
+        "courseName": "Computer Lab (1st) / DSP Lab (2nd)",
+        "teachers": [{ "initial": "RKH/ST", "fullName": "RKH/ST" }],
+        "room": "Lab",
+        "type": "Lab"
+      }
+    ]
+  },
+  {
+    "series": 24,
+    "day": "Saturday",
+    "classes": [
+      {
+        "periodStart": 1,
+        "periodEnd": 1,
+        "courseCode": "Math 1215",
+        "courseName": "R 304",
+        "teachers": [{ "initial": "MHR", "fullName": "MHR" }],
+        "room": "304",
+        "type": "Theory"
+      },
+      {
+        "periodStart": 2,
+        "periodEnd": 2,
+        "courseCode": "EEE 1253",
+        "courseName": "R 304",
+        "teachers": [{ "initial": "RA", "fullName": "RA" }],
+        "room": "304",
+        "type": "Theory"
+      },
+      {
+        "periodStart": 3,
+        "periodEnd": 3,
+        "courseCode": "Hum 1215",
+        "courseName": "R 304",
+        "teachers": [{ "initial": "KF", "fullName": "KF" }],
+        "room": "304",
+        "type": "Theory"
+      },
+      {
+        "periodStart": 4,
+        "periodEnd": 6,
+        "courseCode": "CSE 1254",
+        "courseName": "DSP Lab",
+        "teachers": [{ "initial": "AIS", "fullName": "AIS" }],
+        "room": "Lab",
+        "type": "Lab"
+      },
+      {
+        "periodStart": 7,
+        "periodEnd": 9,
+        "courseCode": "ETE 1212",
+        "courseName": "Electronics Lab",
+        "teachers": [{ "initial": "HS", "fullName": "HS" }],
+        "room": "Lab",
+        "type": "Lab"
+      }
+    ]
+  },
+  {
+    "series": 24,
+    "day": "Sunday",
+    "classes": [
+      {
+        "periodStart": 4,
+        "periodEnd": 4,
+        "courseCode": "ETE 1211",
+        "courseName": "R 304",
+        "teachers": [{ "initial": "HS", "fullName": "HS" }],
+        "room": "304",
+        "type": "Theory"
+      },
+      {
+        "periodStart": 5,
+        "periodEnd": 5,
+        "courseCode": "ETE 1213",
+        "courseName": "R 304",
+        "teachers": [{ "initial": "MKH", "fullName": "Dr. Md. Kamal Hossain" }],
+        "room": "304",
+        "type": "Theory"
+      },
+      {
+        "periodStart": 6,
+        "periodEnd": 6,
+        "courseCode": "ETE 1253",
+        "courseName": "R 304",
+        "teachers": [{ "initial": "RA", "fullName": "RA" }],
+        "room": "304",
+        "type": "Theory"
+      },
+      {
+        "periodStart": 7,
+        "periodEnd": 9,
+        "courseCode": "CSE 1254",
+        "courseName": "DSP Lab",
+        "teachers": [{ "initial": "AIS", "fullName": "AIS" }],
+        "room": "Lab",
+        "type": "Lab"
+      }
+    ]
+  },
+  {
+    "series": 24,
+    "day": "Monday",
+    "classes": [
+      {
+        "periodStart": 1,
+        "periodEnd": 1,
+        "courseCode": "ETE 1211",
+        "courseName": "R 304",
+        "teachers": [{ "initial": "HS", "fullName": "HS" }],
+        "room": "304",
+        "type": "Theory"
+      },
+      {
+        "periodStart": 2,
+        "periodEnd": 2,
+        "courseCode": "Math 1215",
+        "courseName": "R 304",
+        "teachers": [{ "initial": "TKS", "fullName": "TKS" }],
+        "room": "304",
+        "type": "Theory"
+      },
+      {
+        "periodStart": 3,
+        "periodEnd": 3,
+        "courseCode": "ETE 1213",
+        "courseName": "R 304",
+        "teachers": [{ "initial": "MRK", "fullName": "MRK" }],
+        "room": "304",
+        "type": "Theory"
+      },
+      {
+        "periodStart": 4,
+        "periodEnd": 6,
+        "courseCode": "ETE 1214",
+        "courseName": "Electronics Lab",
+        "teachers": [{ "initial": "MFS/FZA", "fullName": "MFS/FZA" }],
+        "room": "Lab",
+        "type": "Lab"
+      }
+    ]
+  },
+  {
+    "series": 24,
+    "day": "Tuesday",
+    "classes": [
+      {
+        "periodStart": 1,
+        "periodEnd": 1,
+        "courseCode": "EEE 1253",
+        "courseName": "R 304",
+        "teachers": [{ "initial": "RA", "fullName": "RA" }],
+        "room": "304",
+        "type": "Theory"
+      },
+      {
+        "periodStart": 2,
+        "periodEnd": 2,
+        "courseCode": "Math 1215",
+        "courseName": "R 304",
+        "teachers": [{ "initial": "MHR", "fullName": "MHR" }],
+        "room": "304",
+        "type": "Theory"
+      },
+      {
+        "periodStart": 3,
+        "periodEnd": 3,
+        "courseCode": "ETE 1253",
+        "courseName": "R 304",
+        "teachers": [{ "initial": "MFS/FZA", "fullName": "MFS/FZA" }],
+        "room": "304",
+        "type": "Theory"
+      },
+      {
+        "periodStart": 4,
+        "periodEnd": 6,
+        "courseCode": "ETE 1214",
+        "courseName": "Electronics Lab",
+        "teachers": [{ "initial": "MFS/FZA", "fullName": "MFS/FZA" }],
+        "room": "Lab",
+        "type": "Lab"
+      },
+      {
+        "periodStart": 7,
+        "periodEnd": 9,
+        "courseCode": "ETE 1212",
+        "courseName": "Electronics Lab",
+        "teachers": [{ "initial": "HS", "fullName": "HS" }],
+        "room": "Lab",
+        "type": "Lab"
+      }
+    ]
+  },
+  {
+    "series": 24,
+    "day": "Wednesday",
+    "classes": [
+      {
+        "periodStart": 4,
+        "periodEnd": 4,
+        "courseCode": "Hum 1215",
+        "courseName": "R 304",
+        "teachers": [{ "initial": "KF", "fullName": "KF" }],
+        "room": "304",
+        "type": "Theory"
+      },
+      {
+        "periodStart": 5,
+        "periodEnd": 5,
+        "courseCode": "ETE 1213",
+        "courseName": "R 304",
+        "teachers": [{ "initial": "MFS/FZA", "fullName": "MFS/FZA" }],
+        "room": "304",
+        "type": "Theory"
+      },
+      {
+        "periodStart": 6,
+        "periodEnd": 6,
+        "courseCode": "ETE 1211",
+        "courseName": "R 304",
+        "teachers": [{ "initial": "HS", "fullName": "HS" }],
+        "room": "304",
+        "type": "Theory"
+      },
+      {
+        "periodStart": 7,
+        "periodEnd": 9,
+        "courseCode": "EEE 1254",
+        "courseName": "Machine Lab",
+        "teachers": [{ "initial": "RA", "fullName": "RA" }],
+        "room": "Lab",
+        "type": "Lab"
+      }
+    ]
+  }
+]
